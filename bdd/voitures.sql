@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : mer. 04 nov. 2026 à 13:27
+-- Généré le : mer. 04 nov. 2026 à 15:18
 -- Version du serveur : 8.3.0
 -- Version de PHP : 8.2.18
 
@@ -33,7 +33,14 @@ CREATE TABLE IF NOT EXISTS `capteurs` (
   `nom_Capteur` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
   `emplacement` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
   PRIMARY KEY (`num_Capteur`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `capteurs`
+--
+
+INSERT INTO `capteurs` (`num_Capteur`, `nom_Capteur`, `emplacement`) VALUES
+(2, 'Capteur temp', 'Salle B12');
 
 -- --------------------------------------------------------
 
@@ -47,7 +54,14 @@ CREATE TABLE IF NOT EXISTS `mesurandes` (
   `lib_Mesure` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
   `unite_Mesurandes` varchar(20) COLLATE utf8mb4_general_ci DEFAULT NULL,
   PRIMARY KEY (`num_Mesure`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `mesurandes`
+--
+
+INSERT INTO `mesurandes` (`num_Mesure`, `lib_Mesure`, `unite_Mesurandes`) VALUES
+(1, 'Température', '°C');
 
 -- --------------------------------------------------------
 
@@ -65,7 +79,14 @@ CREATE TABLE IF NOT EXISTS `mesure` (
   PRIMARY KEY (`id_Mesure`),
   KEY `num_Capteur` (`num_Capteur`),
   KEY `num_Mesure` (`num_Mesure`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `mesure`
+--
+
+INSERT INTO `mesure` (`id_Mesure`, `num_Capteur`, `num_Mesure`, `date_Mesure`, `val_Mesure`) VALUES
+(1, 2, 1, '2026-11-04 15:33:00', 21.5);
 
 -- --------------------------------------------------------
 
@@ -81,6 +102,13 @@ CREATE TABLE IF NOT EXISTS `user` (
   `autor_User` tinyint NOT NULL DEFAULT '0',
   UNIQUE KEY `id_user` (`id_user`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `user`
+--
+
+INSERT INTO `user` (`id_user`, `nom_User`, `mdp_User`, `autor_User`) VALUES
+(0, 'admin', 'scrypt:32768:8:1$7OkTOZl8qkFY9HM2$a423cb029f1449df633e0df050a36fa181370e779882e9cf558213806e36b67eb2383c612ed2b7b29ea11c148b4084c89e3764fe18c2931945cd91b835c0b80c', 1);
 
 --
 -- Contraintes pour les tables déchargées
