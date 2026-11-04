@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+  <Transactions>
+    <Transaction>2026/11/04 15:43:46.078.cpp,C:\Users\bts\Documents\RAD Studio\Projets\Unit1.cpp=D:\Workspace\Projets\ConnexionRS232\Builder\Unit1.cpp</Transaction>
+    <Transaction>2026/11/04 15:43:46.078.h,C:\Users\bts\Documents\RAD Studio\Projets\Unit1.h=D:\Workspace\Projets\ConnexionRS232\Builder\Unit1.h</Transaction>
+    <Transaction>2026/11/04 15:43:46.078.dfm,C:\Users\bts\Documents\RAD Studio\Projets\Unit1.dfm=D:\Workspace\Projets\ConnexionRS232\Builder\Unit1.dfm</Transaction>
+    <Transaction>2026/11/04 16:44:22.890.cbproj,C:\Users\bts\Documents\RAD Studio\Projets\Project1.cbproj=D:\Workspace\Projets\ConnexionRS232\Builder\Project1.cbproj</Transaction>
+  </Transactions>
+</BorlandProject>
