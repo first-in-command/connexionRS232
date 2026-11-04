@@ -1,0 +1,18 @@
+
+1. Débogage du script Python (API Gemini via Docker)
+
+Nous avons configuré et corrigé un script Python conçu pour communiquer avec un conteneur Docker local (FreeLLMAPI) imitant l'API OpenAI pour appeler le modèle de Google gemini-1.5-flash.
+• Correction de la syntaxe de réponse  L'API OpenAI renvoie une liste de choix. Nous avons corrigé l'accès à la réponse textuelle en remplaçant .message.content par choices[0].message.content.
+• Gestion de l'erreur 401 (Invalid API Key)  Vous avez corrigé un problème de clé API mal renseignée. Nous avons vu que pour les conteneurs locaux, la clé configurée doit correspondre à celle du docker run, ou parfois simplement être remplacée par none.
+• Gestion de l'erreur 404 (Model not in catalog)  Le conteneur ne reconnaissait pas explicitement le nom gemini-1.5-flash. Nous avons modifié le paramètre model=auto pour activer le routage automatique du Docker (et expliqué pourquoi la virgule Python en fin de ligne était obligatoire pour séparer les arguments).
+
+2. Déblocage de PowerShell (Environnement Virtuel)
+
+Lors de la tentative de lancement de votre script, PowerShell a bloqué l'activation de votre environnement virtuel (.venv) avec une erreur de sécurité (UnauthorizedAccess).
+• Résolution  Vous avez utilisé la commande Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process pour contourner temporairement cette restriction de script Windows uniquement pour votre session de console en cours. Cela vous a permis d'activer le .venv.
+
+3. Synchronisation et nettoyage de Git
+
+Vous avez renommé des branches directement sur l'interface web de GitHub, ce qui a créé un décalage avec votre Git local (vu dans Git Bash sous UCRT64).
+• Explication du cache Git  Nous avons vu que Git local ne devine pas les changements faits sur GitHub. Les branches locales (Client, Server, main) ne correspondaient plus aux branches distantes (Builder, Server-Client).
+• Procédure de nettoyage  Je vous ai fourni la méthode pour nettoyer l'historique local avec git fetch --prune --all, renommer vos branches locales en ligne de commande pour matcher GitHub (git branch -m), et rétablir la liaison de synchronisation avec git branch --set-upstream-to.
