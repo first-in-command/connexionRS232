@@ -1,26 +1,27 @@
 //---------------------------------------------------------------------------
 
-#ifndef Unit1H
-#define Unit1H
+#ifndef CodeH
+#define CodeH
 //---------------------------------------------------------------------------
 #include <Classes.hpp>
 #include <Controls.hpp>
 #include <StdCtrls.hpp>
 #include <Forms.hpp>
+#include <Menus.hpp>
 //---------------------------------------------------------------------------
-class TForm1 : public TForm
+class TInterface : public TForm
 {
 __published:	// Composants gérés par l'EDI
-	TEdit *Edit1;
-	TButton *Button1;
-	TMemo *Memo1;
-	void __fastcall Button1Click(TObject *Sender);
-	void __fastcall FormDestroy(TObject *Sender);
+	TGroupBox *ConnexionWindow;
+	TMemo *ResultConnexion;
+	TButton *ConnexionButton;
+	TEdit *PasswordEdit;
+	TEdit *UserEdit;
 private:	// Déclarations utilisateur
 public:		// Déclarations utilisateur
-	__fastcall TForm1(TComponent* Owner);
+	__fastcall TInterface(TComponent* Owner);
 };
 //---------------------------------------------------------------------------
-extern PACKAGE TForm1 *Form1;
+extern PACKAGE TInterface *Interface;
 //---------------------------------------------------------------------------
 #endif
