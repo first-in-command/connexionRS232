@@ -12,11 +12,15 @@
 class TInterface : public TForm
 {
 __published:	// Composants gérés par l'EDI
-	TGroupBox *ConnexionWindow;
+	TGroupBox *ConnexionBox;
 	TMemo *ResultConnexion;
 	TButton *ConnexionButton;
 	TEdit *PasswordEdit;
 	TEdit *UserEdit;
+	TGroupBox *CommunicationBDDBox;
+	TButton *Button1;
+	TButton *Button2;
+	TButton *Button3;
 	void __fastcall ConnexionButtonClick(TObject *Sender);
 private:	// Déclarations utilisateur
 public:		// Déclarations utilisateur

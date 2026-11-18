@@ -19,24 +19,32 @@ __fastcall TInterface::TInterface(TComponent* Owner)
 //---------------------------------------------------------------------------
 void __fastcall TInterface::ConnexionButtonClick(TObject *Sender)
 {
+	std::map<String, String> userpassword;
+	userpassword[L"hello"] = L"world";
 
-	char texte[16];
-	std::map<std::string, std::string> userpassword;
-	userpassword["user"]="world";
-	std::string userinput = UserEdit->Text.t_str();
-	std::map<std::string, std::string>::iterator it = userpassword.find(userinput);
+	String userinput = UserEdit->Text;
+	String passwordinput = PasswordEdit->Text;
+	std::map<String, String>::iterator it = userpassword.find(userinput);
 
 	if (it != userpassword.end()) {
-		sprintf(texte,"le mot de passe de %s est %s.",userinput,it->second.c_str());
-		ResultConnexion->Lines->Text=texte;
+		if (passwordinput == it->second) {
+			ResultConnexion->Lines->Text = "Connecté.";
+			Screen->Cursor = crHourGlass;
+			Application->ProcessMessages();
+			Sleep(1000);
+			Screen->Cursor = crDefault;
+			ConnexionBox->Visible = false;
+			CommunicationBDDBox->Visible = true;
+
+
+		}
+		else {
+			ResultConnexion->Lines->Text = "Mot de passe incorrect.";
+		}
 	}
 	else {
-		sprintf(texte,"%s n'est pas un utilisateur valide.",userinput);
-		ResultConnexion->Lines->Text=texte;
+		ResultConnexion->Lines->Text = userinput + L" n'est pas un utilisateur valide.";
 	}
-	//--
-
-
-
 }
+
 //---------------------------------------------------------------------------
