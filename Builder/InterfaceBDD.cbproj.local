@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <BorlandProject>
-  <Transactions>
+	<Transactions>
     <Transaction>2026/11/18 11:11:15.455.cpp,C:\Users\bts\Documents\RAD Studio\Projets\Unit1.cpp=D:\Workspace\Projets\ConnexionRS232\Builder\Code.cpp</Transaction>
     <Transaction>2026/11/18 11:11:15.455.h,C:\Users\bts\Documents\RAD Studio\Projets\Unit1.h=D:\Workspace\Projets\ConnexionRS232\Builder\Code.h</Transaction>
     <Transaction>2026/11/18 11:11:15.455.dfm,C:\Users\bts\Documents\RAD Studio\Projets\Unit1.dfm=D:\Workspace\Projets\ConnexionRS232\Builder\Code.dfm</Transaction>

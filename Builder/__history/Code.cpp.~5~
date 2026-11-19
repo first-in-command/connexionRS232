@@ -1,0 +1,68 @@
+//---------------------------------------------------------------------------
+
+#include <vcl.h>
+#pragma hdrstop
+#include <stdio.h>
+#include "Code.h"
+#include <iostream>
+#include <map>
+#include <string>
+#include <C_RS232.h>
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TInterface *Interface;
+//---------------------------------------------------------------------------
+__fastcall TInterface::TInterface(TComponent* Owner)
+	: TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+void __fastcall TInterface::ConnexionButtonClick(TObject *Sender)
+{
+	std::map<String, String> userpassword;
+	userpassword[L"hello"] = L"world";
+
+	String userinput = UserEdit->Text;
+	String passwordinput = PasswordEdit->Text;
+	std::map<String, String>::iterator it = userpassword.find(userinput);
+
+	if (it != userpassword.end()) {
+		if (passwordinput == it->second) {
+			ResultConnexion->Lines->Text = "Connecté.";
+			Screen->Cursor = crHourGlass;
+			Application->ProcessMessages();
+			Sleep(1000);
+			Screen->Cursor = crDefault;
+			ConnexionBox->Visible = false;
+			CommunicationBDDBox->Visible = true;
+
+
+		}
+		else {
+			ResultConnexion->Lines->Text = "Mot de passe incorrect.";
+		}
+	}
+	else {
+		ResultConnexion->Lines->Text = userinput + L" n'est pas un utilisateur valide.";
+	}
+}
+
+//---------------------------------------------------------------------------
+void __fastcall TInterface::InitClick(TObject *Sender)
+{
+char COM_choisi[6]="COM1"; // choix port com
+unsigned long vitesse=9600; // vitesse en bauds
+unsigned char parite=0; // 0 à 4 (sans, impaire, paire, mark, space)
+unsigned char nbreBits=8; // nbre de bits par mot (5 à 8)
+float nbreStop=1; // 1 1.5 ou 2
+unsigned char protocole=0; // 0-aucun 1-materiel 2-logiciel
+char chProtocole [16]=""; // chaine pour informer du choix de protocole
+char config[100]=""; // chaine pour informer de la config
+
+LiaisonRS= new CRS232(COM_choisi,vitesse,parite,
+                      nbreBits,nbreStop,protocole);//Creation d'un objet dynamique "LiaisonRS"
+
+}
+//---------------------------------------------------------------------------
+

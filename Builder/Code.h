@@ -8,6 +8,7 @@
 #include <StdCtrls.hpp>
 #include <Forms.hpp>
 #include <Menus.hpp>
+#include "C_RS232.h"
 //---------------------------------------------------------------------------
 class TInterface : public TForm
 {
@@ -17,14 +18,20 @@ __published:	// Composants gérés par l'EDI
 	TButton *ConnexionButton;
 	TEdit *PasswordEdit;
 	TEdit *UserEdit;
-	TGroupBox *CommunicationBDDBox;
-	TButton *Button1;
-	TButton *Button2;
-	TButton *Button3;
+	TGroupBox *CommunicationBDD;
+	TButton *ButtonSend;
+	TButton *Close;
+	TButton *Init;
+	TEdit *EditSend;
 	void __fastcall ConnexionButtonClick(TObject *Sender);
+	void __fastcall InitClick(TObject *Sender);
+	void __fastcall CloseClick(TObject *Sender);
+	void __fastcall ButtonSendClick(TObject *Sender);
 private:	// Déclarations utilisateur
 public:		// Déclarations utilisateur
 	__fastcall TInterface(TComponent* Owner);
+
+	CRS232 *LiaisonRS;
 };
 //---------------------------------------------------------------------------
 extern PACKAGE TInterface *Interface;
