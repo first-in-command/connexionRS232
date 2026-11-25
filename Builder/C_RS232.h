@@ -107,7 +107,7 @@ CRS232::CRS232(char COM_choisi[6],unsigned long vitesse,unsigned char parite,uns
 CRS232::~CRS232()
 {
 	CloseHandle(hcomm);    //tue le handle
-	Application->MessageBox(L"Fermeture du port", NULL, MB_OK);//message PopUp
+	//ligne de message supprimée, on affiche nous même notre erreur dans notre code
 }
 
 

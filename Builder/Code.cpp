@@ -21,6 +21,11 @@ LiaisonRS = NULL;
 //---------------------------------------------------------------------------
 void __fastcall TInterface::InitClick(TObject *Sender)
 {
+if (LiaisonRS!=NULL) {
+	Application->MessageBox(L"Liaison deja ouverte",NULL, MB_OK);
+
+}
+else {
 char COM_choisi[6]="COM1"; // choix port com
 unsigned long vitesse=9600; // vitesse en bauds
 unsigned char parite=0; // 0 à 4 (sans, impaire, paire, mark, space)
@@ -30,24 +35,34 @@ unsigned char protocole=0; // 0-aucun 1-materiel 2-logiciel
 char chProtocole [16]=""; // chaine pour informer du choix de protocole
 char config[100]=""; // chaine pour informer de la config
 
-LiaisonRS= new CRS232(COM_choisi,vitesse,parite,
-					  nbreBits,nbreStop,protocole);//Creation d'un objet dynamique "LiaisonRS"
+LiaisonRS= new CRS232(COM_choisi,vitesse,parite,nbreBits,nbreStop,protocole);//Creation d'un objet dynamique "LiaisonRS"
 if (LiaisonRS->etatPort==1)
 {
-	Application->MessageBox(L"Port Ouvert", NULL, MB_OK);
+
+	Application->MessageBox(L"Port Ouvert", L"Etat", MB_OK);
+	PortOnOff->Checked=true;
 }
 else
 {
-	Application->MessageBox(L"LIAISON RS error : ne peut ouvrir de handle sur le COM", NULL, MB_OK);
+	delete LiaisonRS;
+	LiaisonRS=NULL;
+	Application->MessageBox(L"LIAISON RS error : ne peut ouvrir de handle sur le COM", L"Erreur", MB_OK);
+}
 }
 }
 //---------------------------------------------------------------------------
 void __fastcall TInterface::CloseClick(TObject *Sender)
 {
 
-	//printf(LiaisonRS->etatPort);
-	if (LiaisonRS->etatPort==1) delete LiaisonRS;
-	else Application->MessageBox(L"Aucun port ouvert",NULL,MB_OK);
+if (LiaisonRS!=NULL) {
+
+	delete LiaisonRS;
+	LiaisonRS=NULL;
+	PortOnOff->Checked=false;
+	Application->MessageBox(L"Fermeture du port",L"Etat",MB_OK);
+}
+
+else Application->MessageBox(L"Aucun port ouvert",L"Erreur",MB_OK);
 }
 
 //---------------------------------------------------------------------------
@@ -63,7 +78,7 @@ void __fastcall TInterface::ConnexionButtonClick(TObject *Sender)
 
 	if (it != userpassword.end()) {
 		if (passwordinput == it->second) {
-			ResultConnexion->Lines->Text = "Connecté.";
+			ResultConnexion->Lines->Text = L"Connecté.";
 			Screen->Cursor = crHourGlass;
 			Application->ProcessMessages();
 			Sleep(1000);
@@ -85,15 +100,54 @@ void __fastcall TInterface::ConnexionButtonClick(TObject *Sender)
 
 void __fastcall TInterface::ButtonSendClick(TObject *Sender)
 {
-	unsigned long nbCharEmis;
+if (LiaisonRS!=NULL) {
+
 	char Buf_emission[100];
-	wchar_t message[]=L"Defaut d'émission sur le COM";
+	unsigned long nbCaractEmis;
+	wchar_t message[]=L"Defaut d'emission sur le COM !!";
 
+	// Preparation de la chaine envoyee (100 caracteres maxi)
 	lstrcpy(Buf_emission,EditSend->Text.t_str());
-	StrCat(Buf_emission,"\n");
-	nbCharEmis=LiaisonRS->EmettreTrame(Buf_emission);
+	//StrCat(Buf_emission,"\r\n");   // ajoute \r = 0x0D =CR et \n=0x0A =LF à la chaine émise
+	//StrCat(Buf_emission,"\r");     // ajoute \r = 0x0D =CR à la chaine émise
+	StrCat(Buf_emission,"\n");       // ajoute \n=0x0A =LF à la chaine émise
 
+	nbCaractEmis=LiaisonRS->EmettreTrame(Buf_emission); // Appel de la methode EmettreTrame
+	ResultSendReceive->Text=nbCaractEmis;
+	if(nbCaractEmis==0)   // defaut emission
+	{
+		//message erreur
+		Application->MessageBox(message, NULL, MB_OK);
+	}
+}
+else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 
 }
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
+void __fastcall TInterface::ButtonReceiveClick(TObject *Sender)
+{
+if (LiaisonRS!=NULL) {
+	char *Buf_reception="";
+	unsigned int delai=100; //delai d'attente 100ms par defaut (ne pas mettre un temps trop court)
+	sprintf(Buf_reception,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
+	ResultSendReceive->Text=Buf_reception; //affichage du message d'attente
+	Refresh(); // rafraichissement de l'IHM pour affichage immédiat du message
+
+	Buf_reception=LiaisonRS->RecevoirTrame(delai); // reception de la tramme RS232
+	int  NbCaractRecus=strlen(Buf_reception);
+	if(NbCaractRecus==0)
+	{
+		strcpy(Buf_reception,"Pas de donnée reçue avant la fin du time-out !! ");
+	}
+
+	ResultSendReceive
+	->Text = Buf_reception; //affiche message recu
+}
+else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
+
+}
+
+
 //---------------------------------------------------------------------------
 

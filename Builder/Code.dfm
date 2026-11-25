@@ -3,8 +3,8 @@ object Interface: TInterface
   Top = 0
   Caption = 'Interface'
   ClientHeight = 554
-  ClientWidth = 944
-  Color = clBtnHighlight
+  ClientWidth = 875
+  Color = clBtnText
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
@@ -14,15 +14,18 @@ object Interface: TInterface
   PixelsPerInch = 96
   TextHeight = 13
   object ConnexionBox: TGroupBox
-    Left = 616
+    Left = 648
     Top = 72
     Width = 202
-    Height = 241
+    Height = 368
     Caption = 'Connexion'
+    Color = clBtnHighlight
+    ParentBackground = False
+    ParentColor = False
     TabOrder = 0
     object ResultConnexion: TMemo
-      Left = 40
-      Top = 143
+      Left = 48
+      Top = 240
       Width = 121
       Height = 74
       ReadOnly = True
@@ -30,7 +33,7 @@ object Interface: TInterface
     end
     object PasswordEdit: TEdit
       Left = 40
-      Top = 85
+      Top = 109
       Width = 121
       Height = 21
       PasswordChar = '*'
@@ -39,7 +42,7 @@ object Interface: TInterface
     end
     object UserEdit: TEdit
       Left = 40
-      Top = 58
+      Top = 69
       Width = 121
       Height = 21
       TabOrder = 2
@@ -47,7 +50,7 @@ object Interface: TInterface
     end
     object ConnexionButton: TButton
       Left = 40
-      Top = 112
+      Top = 146
       Width = 121
       Height = 25
       Caption = 'Connexion'
@@ -57,16 +60,19 @@ object Interface: TInterface
   end
   object CommunicationBDD: TGroupBox
     Left = 24
-    Top = 73
+    Top = 72
     Width = 569
     Height = 368
     Caption = 'CommunicationBDD'
+    Color = clBtnHighlight
+    ParentBackground = False
+    ParentColor = False
     TabOrder = 1
     object ButtonSend: TButton
       Left = 303
-      Top = 194
+      Top = 55
       Width = 75
-      Height = 23
+      Height = 24
       Caption = 'Envoyer'
       TabOrder = 0
       OnClick = ButtonSendClick
@@ -82,7 +88,7 @@ object Interface: TInterface
     end
     object Close: TButton
       Left = 31
-      Top = 128
+      Top = 134
       Width = 75
       Height = 50
       Caption = 'Fermer'
@@ -91,10 +97,35 @@ object Interface: TInterface
     end
     object EditSend: TEdit
       Left = 184
-      Top = 195
+      Top = 56
       Width = 121
-      Height = 21
+      Height = 23
       TabOrder = 3
+    end
+    object PortOnOff: TRadioButton
+      Left = 63
+      Top = 111
+      Width = 113
+      Height = 17
+      Enabled = False
+      TabOrder = 4
+    end
+    object ResultSendReceive: TMemo
+      Left = 31
+      Top = 240
+      Width = 506
+      Height = 81
+      ReadOnly = True
+      TabOrder = 5
+    end
+    object ButtonReceive: TButton
+      Left = 240
+      Top = 129
+      Width = 75
+      Height = 50
+      Caption = 'Recevoir'
+      TabOrder = 6
+      OnClick = ButtonReceiveClick
     end
   end
 end
