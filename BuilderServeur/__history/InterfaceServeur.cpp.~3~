@@ -3,7 +3,7 @@
 #include <vcl.h>
 #pragma hdrstop
 #include <stdio.h>
-#include "Code.h"
+#include "InterfaceServeur.h"
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -25,14 +25,14 @@ LiaisonRS = NULL;
 void __fastcall TInterface::InitClick(TObject *Sender)
 {
 if (LiaisonRS!=NULL) {
-	Application->MessageBox(L"Liaison deja ouverte",NULL, MB_OK);
+	Application->MessageBox(L"Liaison deja ouverte",L"Etat", MB_OK);
 
 }
 else {
 char COM_choisi[6]="COM1"; // choix port com
 unsigned long vitesse=9600; // vitesse en bauds
-unsigned char parite=0; // 0 Ã  4 (sans, impaire, paire, mark, space)
-unsigned char nbreBits=8; // nbre de bits par mot (5 Ã  8)
+unsigned char parite=0; // 0 à 4 (sans, impaire, paire, mark, space)
+unsigned char nbreBits=8; // nbre de bits par mot (5 à 8)
 float nbreStop=1; // 1 1.5 ou 2
 unsigned char protocole=0; // 0-aucun 1-materiel 2-logiciel
 char chProtocole [16]=""; // chaine pour informer du choix de protocole
@@ -69,34 +69,6 @@ else Application->MessageBox(L"Aucun port ouvert",L"Erreur",MB_OK);
 }
 
 //---------------------------------------------------------------------------
-void __fastcall TInterface::ConnexionButtonClick(TObject *Sender)
-{
-	std::map<String, String> userpassword;   //Dictionnaire d'utilisateur mot de passe --temp--
-	userpassword[L"hello"] = L"world";
-	userpassword[L"admin"] = L"admin";
-
-	String userinput = UserEdit->Text;
-	String passwordinput = PasswordEdit->Text;
-	std::map<String, String>::iterator it = userpassword.find(userinput);
-
-	if (it != userpassword.end()) {
-		if (passwordinput == it->second) {
-			ResultConnexion->Lines->Text = L"ConnectÃ©.";
-			Screen->Cursor = crHourGlass;
-			Application->ProcessMessages();
-			Sleep(1000);
-			Screen->Cursor = crDefault;
-			//rajouter du contenu une fois la connexion effectuÃ©e (dÃ©connexion, ...)
-		}
-		else {
-			ResultConnexion->Lines->Text = L"Mot de passe incorrect.";
-		}
-	}
-	else {
-		ResultConnexion->Lines->Text = userinput + L" n'est pas un utilisateur valide.";
-	}
-}
-//---------------------------------------------------------------------------
 
 void __fastcall TInterface::ButtonSendClick(TObject *Sender)
 {
@@ -108,9 +80,9 @@ if (LiaisonRS!=NULL) {
 
 	// Preparation de la chaine envoyee (100 caracteres maxi)
 	lstrcpy(Buf_emission,EditSend->Text.t_str());
-	//StrCat(Buf_emission,"\r\n");   // ajoute \r = 0x0D =CR et \n=0x0A =LF Ã  la chaine Ã©mise
-	//StrCat(Buf_emission,"\r");     // ajoute \r = 0x0D =CR Ã  la chaine Ã©mise
-	StrCat(Buf_emission,"\n");       // ajoute \n=0x0A =LF Ã  la chaine Ã©mise
+	//StrCat(Buf_emission,"\r\n");   // ajoute \r = 0x0D =CR et \n=0x0A =LF à la chaine émise
+	//StrCat(Buf_emission,"\r");     // ajoute \r = 0x0D =CR à la chaine émise
+	StrCat(Buf_emission,"\n");       // ajoute \n=0x0A =LF à la chaine émise
 
 	nbCaractEmis=LiaisonRS->EmettreTrame(Buf_emission)-1; // Appel de la methode EmettreTrame
 	ResultSendReceive->Text=nbCaractEmis;
@@ -128,15 +100,15 @@ void __fastcall TInterface::ButtonReceiveClick(TObject *Sender)
 if (LiaisonRS!=NULL) {
 	char *Buf_reception="";
 	unsigned int delai=1000; //delai d'attente 100ms par defaut (ne pas mettre un temps trop court)
-	sprintf(Buf_reception,"attente %.1f secondes d'une trame terminÃ©e par return",(float)delai/1000);
+	sprintf(Buf_reception,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
 	ResultSendReceive->Text=Buf_reception; //affichage du message d'attente
-	Refresh(); // rafraichissement de l'IHM pour affichage immÃ©diat du message
+	Refresh(); // rafraichissement de l'IHM pour affichage immédiat du message
 
 	Buf_reception=LiaisonRS->RecevoirTrame(delai); // reception de la tramme RS232
 	int  NbCaractRecus=strlen(Buf_reception);
 	if(NbCaractRecus==0)
 	{
-		strcpy(Buf_reception,"Pas de donnÃ©e reÃ§ue avant la fin du time-out !! ");
+		strcpy(Buf_reception,"Pas de donnée reçue avant la fin du time-out !! ");
 		ResultSendReceive->Text = Buf_reception; //affiche message recu
 	}
 
@@ -148,11 +120,18 @@ if (LiaisonRS!=NULL) {
 	std::ofstream DataCSV(filepath.c_str());
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	Application->MessageBox(L"Fichier crÃ©Ã© contenant le message.",L"Etat",MB_OK);
+	Application->MessageBox(L"Fichier créé contenant le message.",L"Etat",MB_OK);
 	}
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
 
 //---------------------------------------------------------------------------
+
+
+
+
+
+
+
 

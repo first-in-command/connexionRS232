@@ -25,7 +25,7 @@ LiaisonRS = NULL;
 void __fastcall TInterface::InitClick(TObject *Sender)
 {
 if (LiaisonRS!=NULL) {
-	Application->MessageBox(L"Liaison deja ouverte",NULL, MB_OK);
+	Application->MessageBox(L"Liaison deja ouverte",L"Etat", MB_OK);
 
 }
 else {
@@ -126,8 +126,11 @@ else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 void __fastcall TInterface::ButtonReceiveClick(TObject *Sender)
 {
 if (LiaisonRS!=NULL) {
-	char *Buf_reception="";
+	char Message[100];
+	char *Buf_reception;
 	unsigned int delai=1000; //delai d'attente 100ms par defaut (ne pas mettre un temps trop court)
+	sprintf(Message,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
+	ResultSendReceive->Text=Message;
 	sprintf(Buf_reception,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
 	ResultSendReceive->Text=Buf_reception; //affichage du message d'attente
 	Refresh(); // rafraichissement de l'IHM pour affichage immédiat du message
