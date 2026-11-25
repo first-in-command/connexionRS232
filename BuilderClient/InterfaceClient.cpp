@@ -131,8 +131,6 @@ if (LiaisonRS!=NULL) {
 	unsigned int delai=1000; //delai d'attente 100ms par defaut (ne pas mettre un temps trop court)
 	sprintf(Message,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
 	ResultSendReceive->Text=Message;
-	sprintf(Buf_reception,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
-	ResultSendReceive->Text=Buf_reception; //affichage du message d'attente
 	Refresh(); // rafraichissement de l'IHM pour affichage immédiat du message
 
 	Buf_reception=LiaisonRS->RecevoirTrame(delai); // reception de la tramme RS232

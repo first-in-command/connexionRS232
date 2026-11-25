@@ -1,0 +1,48 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{B806EBE4-DA63-4099-BE69-981C22C13414}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="BuilderServeur\ProjetServeur.cbproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="BuilderClient\ProjetClient.cbproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="ProjetServeur">
+			<MSBuild Projects="BuilderServeur\ProjetServeur.cbproj"/>
+		</Target>
+		<Target Name="ProjetServeur:Clean">
+			<MSBuild Targets="Clean" Projects="BuilderServeur\ProjetServeur.cbproj"/>
+		</Target>
+		<Target Name="ProjetServeur:Make">
+			<MSBuild Targets="Make" Projects="BuilderServeur\ProjetServeur.cbproj"/>
+		</Target>
+		<Target Name="ProjetClient">
+			<MSBuild Projects="BuilderClient\ProjetClient.cbproj"/>
+		</Target>
+		<Target Name="ProjetClient:Clean">
+			<MSBuild Targets="Clean" Projects="BuilderClient\ProjetClient.cbproj"/>
+		</Target>
+		<Target Name="ProjetClient:Make">
+			<MSBuild Targets="Make" Projects="BuilderClient\ProjetClient.cbproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="ProjetServeur;ProjetClient"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="ProjetServeur:Clean;ProjetClient:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="ProjetServeur:Make;ProjetClient:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>
