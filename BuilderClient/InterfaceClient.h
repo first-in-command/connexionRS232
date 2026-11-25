@@ -25,11 +25,14 @@ __published:	// Composants gérés par l'EDI
 	TEdit *UserEdit;
 	TEdit *PasswordEdit;
 	TMemo *ResultConnexion;
+	TComboBox *CommandBox;
+	TButton *SendCommand;
 	void __fastcall InitClick(TObject *Sender);
 	void __fastcall CloseClick(TObject *Sender);
 	void __fastcall ButtonSendClick(TObject *Sender);
 	void __fastcall ButtonReceiveClick(TObject *Sender);
 	void __fastcall ConnexionButtonClick(TObject *Sender);
+	void __fastcall SendCommandClick(TObject *Sender);
 
 private:	// Déclarations utilisateur
 public:		// Déclarations utilisateur

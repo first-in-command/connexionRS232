@@ -150,10 +150,29 @@ else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 
 //---------------------------------------------------------------------------
 
+void __fastcall TInterface::SendCommandClick(TObject *Sender)
+{
+if (LiaisonRS!=NULL) {
 
+	char Buf_emission[100];
+	unsigned long nbCaractEmis;
+	wchar_t message[]=L"Defaut d'emission sur le COM !!";
 
+	// Preparation de la chaine envoyee (100 caracteres maxi)
+	lstrcpy(Buf_emission,CommandBox->Text.t_str());
+	//StrCat(Buf_emission,"\r\n");   // ajoute \r = 0x0D =CR et \n=0x0A =LF à la chaine émise
+	//StrCat(Buf_emission,"\r");     // ajoute \r = 0x0D =CR à la chaine émise
+	StrCat(Buf_emission,"\n");       // ajoute \n=0x0A =LF à la chaine émise
 
-
-
-
+	nbCaractEmis=LiaisonRS->EmettreTrame(Buf_emission)-1; // Appel de la methode EmettreTrame
+	ResultSendReceive->Text=nbCaractEmis;
+	if(nbCaractEmis==0)   // defaut emission
+	{
+		//message erreur
+		Application->MessageBox(message, NULL, MB_OK);
+	}
+}
+else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
+}
+//---------------------------------------------------------------------------
 

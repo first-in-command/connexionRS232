@@ -1,6 +1,6 @@
 object Interface: TInterface
-  Left = 0
-  Top = 0
+  Left = 411
+  Top = 309
   Caption = 'Interface'
   ClientHeight = 613
   ClientWidth = 1090
@@ -11,18 +11,19 @@ object Interface: TInterface
   Font.Name = 'Tahoma'
   Font.Style = []
   OldCreateOrder = False
+  Position = poDesigned
   PixelsPerInch = 96
   TextHeight = 13
   object Transmission: TGroupBox
-    Left = 88
+    Left = 96
     Top = 144
     Width = 417
-    Height = 321
+    Height = 409
     Caption = 'Transmission'
     TabOrder = 0
     object EditSend: TEdit
-      Left = 130
-      Top = 120
+      Left = 128
+      Top = 70
       Width = 119
       Height = 21
       TabStop = False
@@ -55,8 +56,8 @@ object Interface: TInterface
       TabOrder = 3
     end
     object ButtonSend: TButton
-      Left = 248
-      Top = 118
+      Left = 240
+      Top = 68
       Width = 67
       Height = 25
       Caption = 'Envoyer'
@@ -80,12 +81,34 @@ object Interface: TInterface
       ReadOnly = True
       TabOrder = 6
     end
+    object CommandBox: TComboBox
+      Left = 128
+      Top = 120
+      Width = 119
+      Height = 21
+      Style = csDropDownList
+      Sorted = True
+      TabOrder = 7
+      TextHint = 'Commandes'
+      Items.Strings = (
+        'j'#39'irai au sous bois'
+        'un deux trois ')
+    end
+    object SendCommand: TButton
+      Left = 240
+      Top = 118
+      Width = 67
+      Height = 25
+      Caption = 'Envoyer'
+      TabOrder = 8
+      OnClick = SendCommandClick
+    end
   end
   object Connexion: TGroupBox
     Left = 536
     Top = 144
     Width = 457
-    Height = 321
+    Height = 409
     Caption = 'Connexion'
     TabOrder = 1
     object ConnexionButton: TButton
