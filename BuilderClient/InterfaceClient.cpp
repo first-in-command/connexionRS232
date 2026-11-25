@@ -145,13 +145,6 @@ if (LiaisonRS!=NULL) {
 
 	else {
 	ResultSendReceive->Text = Buf_reception; //affiche message recu
-	String dir =  L"C:\\Users\\bts\\Desktop\\temp_connexion_RS232";
-	String filename =   L"\\Builderdata.csv";
-	String filepath =  dir + filename;
-	std::ofstream DataCSV(filepath.c_str());
-	DataCSV<<Buf_reception;
-	DataCSV.close();
-	Application->MessageBox(L"Fichier créé contenant le message.",L"Etat",MB_OK);
 	}
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
