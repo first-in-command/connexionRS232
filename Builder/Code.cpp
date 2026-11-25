@@ -93,10 +93,7 @@ void __fastcall TInterface::ConnexionButtonClick(TObject *Sender)
 		ResultConnexion->Lines->Text = userinput + L" n'est pas un utilisateur valide.";
 	}
 }
-
 //---------------------------------------------------------------------------
-
-
 
 void __fastcall TInterface::ButtonSendClick(TObject *Sender)
 {
@@ -112,7 +109,7 @@ if (LiaisonRS!=NULL) {
 	//StrCat(Buf_emission,"\r");     // ajoute \r = 0x0D =CR à la chaine émise
 	StrCat(Buf_emission,"\n");       // ajoute \n=0x0A =LF à la chaine émise
 
-	nbCaractEmis=LiaisonRS->EmettreTrame(Buf_emission); // Appel de la methode EmettreTrame
+	nbCaractEmis=LiaisonRS->EmettreTrame(Buf_emission)-1; // Appel de la methode EmettreTrame
 	ResultSendReceive->Text=nbCaractEmis;
 	if(nbCaractEmis==0)   // defaut emission
 	{
@@ -121,9 +118,7 @@ if (LiaisonRS!=NULL) {
 	}
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
-
 }
-//---------------------------------------------------------------------------
 //---------------------------------------------------------------------------
 void __fastcall TInterface::ButtonReceiveClick(TObject *Sender)
 {
@@ -145,9 +140,6 @@ if (LiaisonRS!=NULL) {
 	->Text = Buf_reception; //affiche message recu
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
-
 }
-
-
 //---------------------------------------------------------------------------
 
