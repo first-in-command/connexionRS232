@@ -141,5 +141,4 @@ if (LiaisonRS!=NULL) {
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
-//---------------------------------------------------------------------------
 

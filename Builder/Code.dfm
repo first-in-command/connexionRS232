@@ -2,7 +2,7 @@ object Interface: TInterface
   Left = 0
   Top = 0
   Caption = 'Interface'
-  ClientHeight = 435
+  ClientHeight = 499
   ClientWidth = 875
   Color = clBtnText
   Font.Charset = DEFAULT_CHARSET
@@ -15,7 +15,7 @@ object Interface: TInterface
   TextHeight = 13
   object ConnexionBox: TGroupBox
     Left = 616
-    Top = 32
+    Top = 101
     Width = 234
     Height = 368
     Caption = 'Connexion'
@@ -60,7 +60,7 @@ object Interface: TInterface
   end
   object CommunicationBDD: TGroupBox
     Left = 24
-    Top = 32
+    Top = 101
     Width = 569
     Height = 368
     Caption = 'CommunicationBDD'
@@ -127,5 +127,20 @@ object Interface: TInterface
       TabOrder = 6
       OnClick = ButtonReceiveClick
     end
+  end
+  object Indication: TPanel
+    Left = 24
+    Top = 40
+    Width = 826
+    Height = 41
+    Caption = 'Serveur'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -19
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold, fsItalic]
+    ParentFont = False
+    TabOrder = 2
+    OnClick = IndicationClick
   end
 end

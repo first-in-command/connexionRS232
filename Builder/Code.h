@@ -9,6 +9,7 @@
 #include <Forms.hpp>
 #include <Menus.hpp>
 #include "C_RS232.h"
+#include <ExtCtrls.hpp>
 //---------------------------------------------------------------------------
 class TInterface : public TForm
 {
@@ -26,11 +27,13 @@ __published:	// Composants gérés par l'EDI
 	TRadioButton *PortOnOff;
 	TMemo *ResultSendReceive;
 	TButton *ButtonReceive;
+	TPanel *Indication;
 	void __fastcall ConnexionButtonClick(TObject *Sender);
 	void __fastcall InitClick(TObject *Sender);
 	void __fastcall CloseClick(TObject *Sender);
 	void __fastcall ButtonSendClick(TObject *Sender);
 	void __fastcall ButtonReceiveClick(TObject *Sender);
+	void __fastcall IndicationClick(TObject *Sender);
 
 private:	// Déclarations utilisateur
 public:		// Déclarations utilisateur
