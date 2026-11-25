@@ -114,8 +114,8 @@ if (LiaisonRS!=NULL) {
 
 	else {
 	ResultSendReceive->Text = Buf_reception; //affiche message recu
-	String dir =  L"C:\\Users\\bts\\Desktop\\temp_connexion_RS232";
-	String filename =   L"\\Builderdata.csv";
+	String dir =  L"C:\\Users\\bts\\Desktop\\temp_connexion_RS232\\Tests\\";
+	String filename =   L"Builderdata.csv";
 	String filepath =  dir + filename;
 	std::ofstream DataCSV(filepath.c_str());
 	DataCSV<<Buf_reception;
