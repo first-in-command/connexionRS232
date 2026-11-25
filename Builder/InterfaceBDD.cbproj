@@ -61,18 +61,18 @@
 			<ILINK_TranslatedLibraryPath>$(BDS)\lib\$(LANGDIR)\release;$(ILINK_TranslatedLibraryPath)</ILINK_TranslatedLibraryPath>
 		</PropertyGroup>
 		<ItemGroup>
-			<CppCompile Include="Code.cpp">
-				<Form>Interface</Form>
-				<DependentOn>Code.h</DependentOn>
-				<BuildOrder>2</BuildOrder>
-			</CppCompile>
-			<None Include="ModelSupport_InterfaceBDD\default.txaPackage"/>
 			<CppCompile Include="InterfaceBDD.cpp">
 				<BuildOrder>0</BuildOrder>
 			</CppCompile>
 			<ResFiles Include="InterfaceBDD.res">
 				<BuildOrder>1</BuildOrder>
 			</ResFiles>
+			<CppCompile Include="Code.cpp">
+				<Form>Interface</Form>
+				<DependentOn>Code.h</DependentOn>
+				<BuildOrder>2</BuildOrder>
+			</CppCompile>
+			<None Include="ModelSupport_InterfaceBDD\default.txaPackage"/>
 			<FormResources Include="Code.dfm"/>
 			<BuildConfiguration Include="Base">
 				<Key>Base</Key>
