@@ -4,10 +4,13 @@
 #pragma hdrstop
 #include <stdio.h>
 #include "Code.h"
+#include <fstream>
 #include <iostream>
 #include <map>
 #include <string>
-
+#include <SysUtils.hpp>
+#include <cstdlib>
+#include <ctime>
 //---------------------------------------------------------------------------
 #pragma package(smart_init)
 #pragma resource "*.dfm"
@@ -134,11 +137,23 @@ if (LiaisonRS!=NULL) {
 	if(NbCaractRecus==0)
 	{
 		strcpy(Buf_reception,"Pas de donnée reçue avant la fin du time-out !! ");
+		ResultSendReceive->Text = Buf_reception; //affiche message recu
 	}
 
-	ResultSendReceive
-	->Text = Buf_reception; //affiche message recu
+	else {
+	ResultSendReceive->Text = Buf_reception; //affiche message recu
+	String dir =  L"C:\\Users\\bts\\Desktop\\temp_connexion_RS232";
+	String filename =   L"\\Builderdata.csv";
+	String filepath =  dir + filename;
+	std::ofstream DataCSV(filepath.c_str());
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	Application->MessageBox(L"Fichier créé contenant le message.",L"Etat",MB_OK);
+	}
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
+
+//---------------------------------------------------------------------------
+
 

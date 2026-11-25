@@ -141,6 +141,13 @@ object Interface: TInterface
     Font.Style = [fsBold, fsItalic]
     ParentFont = False
     TabOrder = 2
-    OnClick = IndicationClick
+  end
+  object CreateFileButton: TButton
+    Left = 438
+    Top = 256
+    Width = 123
+    Height = 61
+    Caption = 'CreateFileButton'
+    TabOrder = 3
   end
 end
