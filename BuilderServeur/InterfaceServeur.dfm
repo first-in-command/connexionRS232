@@ -81,4 +81,18 @@ object Interface: TInterface
       TabOrder = 6
     end
   end
+  object Panel: TPanel
+    Left = 88
+    Top = 48
+    Width = 425
+    Height = 57
+    Caption = 'Serveur'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -21
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold, fsItalic]
+    ParentFont = False
+    TabOrder = 1
+  end
 end

@@ -8,6 +8,7 @@
 #include <StdCtrls.hpp>
 #include <Forms.hpp>
 #include "C_RS232.h"
+#include <ExtCtrls.hpp>
 //---------------------------------------------------------------------------
 class TInterface : public TForm
 {
@@ -27,6 +28,7 @@ __published:	// Composants gérés par l'EDI
 	TMemo *ResultConnexion;
 	TComboBox *CommandBox;
 	TButton *SendCommand;
+	TPanel *Panel;
 	void __fastcall InitClick(TObject *Sender);
 	void __fastcall CloseClick(TObject *Sender);
 	void __fastcall ButtonSendClick(TObject *Sender);
