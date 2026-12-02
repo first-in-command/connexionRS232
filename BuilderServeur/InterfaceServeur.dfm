@@ -23,7 +23,7 @@ object Interface: TInterface
     object EditSend: TEdit
       Left = 130
       Top = 120
-      Width = 119
+      Width = 112
       Height = 21
       TabStop = False
       TabOrder = 0
