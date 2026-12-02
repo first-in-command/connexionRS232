@@ -61,18 +61,24 @@
 			<ILINK_TranslatedLibraryPath>$(BDS)\lib\$(LANGDIR)\release;$(ILINK_TranslatedLibraryPath)</ILINK_TranslatedLibraryPath>
 		</PropertyGroup>
 		<ItemGroup>
+			<CppCompile Include="ProjetClient.cpp">
+				<BuildOrder>0</BuildOrder>
+			</CppCompile>
+			<ResFiles Include="ProjetClient.res">
+				<BuildOrder>1</BuildOrder>
+			</ResFiles>
 			<CppCompile Include="InterfaceClient.cpp">
 				<Form>Interface</Form>
 				<DependentOn>InterfaceClient.h</DependentOn>
 				<BuildOrder>2</BuildOrder>
 			</CppCompile>
-			<ResFiles Include="ProjetClient.res">
-				<BuildOrder>1</BuildOrder>
-			</ResFiles>
-			<CppCompile Include="ProjetClient.cpp">
-				<BuildOrder>0</BuildOrder>
+			<CppCompile Include="Settings.cpp">
+				<Form>Form1</Form>
+				<DependentOn>Settings.h</DependentOn>
+				<BuildOrder>3</BuildOrder>
 			</CppCompile>
 			<FormResources Include="InterfaceClient.dfm"/>
+			<FormResources Include="Settings.dfm"/>
 			<BuildConfiguration Include="Base">
 				<Key>Base</Key>
 			</BuildConfiguration>

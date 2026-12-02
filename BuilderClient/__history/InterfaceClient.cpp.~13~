@@ -1,5 +1,4 @@
 //---------------------------------------------------------------------------
-
 #include <vcl.h>
 #pragma hdrstop
 #include <stdio.h>
@@ -25,7 +24,7 @@ LiaisonRS = NULL;
 void __fastcall TInterface::InitClick(TObject *Sender)
 {
 if (LiaisonRS!=NULL) {
-	Application->MessageBox(L"Liaison deja ouverte",NULL, MB_OK);
+	Application->MessageBox(L"Liaison deja ouverte",L"Etat", MB_OK);
 
 }
 else {
@@ -41,7 +40,6 @@ char config[100]=""; // chaine pour informer de la config
 LiaisonRS= new CRS232(COM_choisi,vitesse,parite,nbreBits,nbreStop,protocole);//Creation d'un objet dynamique "LiaisonRS"
 if (LiaisonRS->etatPort==1)
 {
-
 	Application->MessageBox(L"Port Ouvert", L"Etat", MB_OK);
 	PortOnOff->Checked=true;
 }
@@ -56,15 +54,12 @@ else
 //---------------------------------------------------------------------------
 void __fastcall TInterface::CloseClick(TObject *Sender)
 {
-
 if (LiaisonRS!=NULL) {
-
 	delete LiaisonRS;
 	LiaisonRS=NULL;
 	PortOnOff->Checked=false;
 	Application->MessageBox(L"Fermeture du port",L"Etat",MB_OK);
 }
-
 else Application->MessageBox(L"Aucun port ouvert",L"Erreur",MB_OK);
 }
 
@@ -126,10 +121,11 @@ else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 void __fastcall TInterface::ButtonReceiveClick(TObject *Sender)
 {
 if (LiaisonRS!=NULL) {
-	char *Buf_reception="";
+	char Message[100];
+	char *Buf_reception;
 	unsigned int delai=1000; //delai d'attente 100ms par defaut (ne pas mettre un temps trop court)
-	sprintf(Buf_reception,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
-	ResultSendReceive->Text=Buf_reception; //affichage du message d'attente
+	sprintf(Message,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
+	ResultSendReceive->Text=Message;
 	Refresh(); // rafraichissement de l'IHM pour affichage immédiat du message
 
 	Buf_reception=LiaisonRS->RecevoirTrame(delai); // reception de la tramme RS232
@@ -142,13 +138,6 @@ if (LiaisonRS!=NULL) {
 
 	else {
 	ResultSendReceive->Text = Buf_reception; //affiche message recu
-	String dir =  L"C:\\Users\\bts\\Desktop\\temp_connexion_RS232";
-	String filename =   L"\\Builderdata.csv";
-	String filepath =  dir + filename;
-	std::ofstream DataCSV(filepath.c_str());
-	DataCSV<<Buf_reception;
-	DataCSV.close();
-	Application->MessageBox(L"Fichier créé contenant le message.",L"Etat",MB_OK);
 	}
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
@@ -156,5 +145,30 @@ else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 
 //---------------------------------------------------------------------------
 
+void __fastcall TInterface::SendCommandClick(TObject *Sender)
+{
+if (LiaisonRS!=NULL) {
+
+	char Buf_emission[100];
+	unsigned long nbCaractEmis;
+	wchar_t message[]=L"Defaut d'emission sur le COM !!";
+
+	// Preparation de la chaine envoyee (100 caracteres maxi)
+	lstrcpy(Buf_emission,CommandBox->Text.t_str());
+	//StrCat(Buf_emission,"\r\n");   // ajoute \r = 0x0D =CR et \n=0x0A =LF à la chaine émise
+	//StrCat(Buf_emission,"\r");     // ajoute \r = 0x0D =CR à la chaine émise
+	StrCat(Buf_emission,"\n");       // ajoute \n=0x0A =LF à la chaine émise
+
+	nbCaractEmis=LiaisonRS->EmettreTrame(Buf_emission)-1; // Appel de la methode EmettreTrame
+	ResultSendReceive->Text=nbCaractEmis;
+	if(nbCaractEmis==0)   // defaut emission
+	{
+		//message erreur
+		Application->MessageBox(message, NULL, MB_OK);
+	}
+}
+else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
+}
+//---------------------------------------------------------------------------
 
 

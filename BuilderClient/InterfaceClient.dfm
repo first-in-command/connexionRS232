@@ -3,7 +3,7 @@ object Interface: TInterface
   Top = 309
   Caption = 'Interface'
   ClientHeight = 613
-  ClientWidth = 1090
+  ClientWidth = 610
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -75,7 +75,7 @@ object Interface: TInterface
     end
     object ResultSendReceive: TMemo
       Left = 130
-      Top = 199
+      Top = 215
       Width = 185
       Height = 89
       ReadOnly = True
@@ -103,54 +103,19 @@ object Interface: TInterface
       TabOrder = 8
       OnClick = SendCommandClick
     end
-  end
-  object Connexion: TGroupBox
-    Left = 536
-    Top = 144
-    Width = 457
-    Height = 409
-    Caption = 'Connexion'
-    TabOrder = 1
-    object ConnexionButton: TButton
-      Left = 159
-      Top = 168
-      Width = 122
-      Height = 25
-      Caption = 'Connexion'
-      TabOrder = 0
-      OnClick = ConnexionButtonClick
-    end
-    object UserEdit: TEdit
-      Left = 160
-      Top = 112
-      Width = 121
-      Height = 21
-      TabOrder = 1
-      TextHint = 'Nom d'#39'utilisateur'
-    end
-    object PasswordEdit: TEdit
-      Left = 160
-      Top = 139
-      Width = 121
-      Height = 21
-      ParentShowHint = False
-      ShowHint = True
-      TabOrder = 2
-      TextHint = 'Mot de Passe'
-    end
-    object ResultConnexion: TMemo
-      Left = 160
-      Top = 199
-      Width = 121
-      Height = 66
-      ReadOnly = True
-      TabOrder = 3
+    object SettingsButton: TPanel
+      Left = 344
+      Top = 360
+      Width = 70
+      Height = 41
+      Caption = 'Param'#232'tres'
+      TabOrder = 9
     end
   end
   object Panel: TPanel
     Left = 96
     Top = 48
-    Width = 897
+    Width = 414
     Height = 57
     Caption = 'Client'
     Font.Charset = DEFAULT_CHARSET
@@ -159,6 +124,6 @@ object Interface: TInterface
     Font.Name = 'Tahoma'
     Font.Style = [fsBold, fsItalic]
     ParentFont = False
-    TabOrder = 2
+    TabOrder = 1
   end
 end

@@ -1,5 +1,4 @@
 //---------------------------------------------------------------------------
-
 #include <vcl.h>
 #pragma hdrstop
 #include <stdio.h>
@@ -19,6 +18,7 @@ TInterface *Interface;
 __fastcall TInterface::TInterface(TComponent* Owner)
 	: TForm(Owner)
 {
+bool connect=False;
 LiaisonRS = NULL;
 }
 //---------------------------------------------------------------------------
@@ -41,7 +41,6 @@ char config[100]=""; // chaine pour informer de la config
 LiaisonRS= new CRS232(COM_choisi,vitesse,parite,nbreBits,nbreStop,protocole);//Creation d'un objet dynamique "LiaisonRS"
 if (LiaisonRS->etatPort==1)
 {
-
 	Application->MessageBox(L"Port Ouvert", L"Etat", MB_OK);
 	PortOnOff->Checked=true;
 }
@@ -56,46 +55,15 @@ else
 //---------------------------------------------------------------------------
 void __fastcall TInterface::CloseClick(TObject *Sender)
 {
-
 if (LiaisonRS!=NULL) {
-
 	delete LiaisonRS;
 	LiaisonRS=NULL;
 	PortOnOff->Checked=false;
 	Application->MessageBox(L"Fermeture du port",L"Etat",MB_OK);
 }
-
 else Application->MessageBox(L"Aucun port ouvert",L"Erreur",MB_OK);
 }
 
-//---------------------------------------------------------------------------
-void __fastcall TInterface::ConnexionButtonClick(TObject *Sender)
-{
-	std::map<String, String> userpassword;   //Dictionnaire d'utilisateur mot de passe --temp--
-	userpassword[L"hello"] = L"world";
-	userpassword[L"admin"] = L"admin";
-
-	String userinput = UserEdit->Text;
-	String passwordinput = PasswordEdit->Text;
-	std::map<String, String>::iterator it = userpassword.find(userinput);
-
-	if (it != userpassword.end()) {
-		if (passwordinput == it->second) {
-			ResultConnexion->Lines->Text = L"Connecté.";
-			Screen->Cursor = crHourGlass;
-			Application->ProcessMessages();
-			Sleep(1000);
-			Screen->Cursor = crDefault;
-			//rajouter du contenu une fois la connexion effectuée (déconnexion, ...)
-		}
-		else {
-			ResultConnexion->Lines->Text = L"Mot de passe incorrect.";
-		}
-	}
-	else {
-		ResultConnexion->Lines->Text = userinput + L" n'est pas un utilisateur valide.";
-	}
-}
 //---------------------------------------------------------------------------
 
 void __fastcall TInterface::ButtonSendClick(TObject *Sender)
@@ -175,5 +143,7 @@ if (LiaisonRS!=NULL) {
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
 //---------------------------------------------------------------------------
+
+
 
 
