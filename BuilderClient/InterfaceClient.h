@@ -35,7 +35,6 @@ private:	// Déclarations utilisateur
 public:		// Déclarations utilisateur
 	__fastcall TInterface(TComponent* Owner);
 	CRS232 *LiaisonRS;
-	bool connect;
 };
 //---------------------------------------------------------------------------
 extern PACKAGE TInterface *Interface;

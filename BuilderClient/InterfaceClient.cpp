@@ -18,7 +18,6 @@ TInterface *Interface;
 __fastcall TInterface::TInterface(TComponent* Owner)
 	: TForm(Owner)
 {
-bool connect=False;
 LiaisonRS = NULL;
 }
 //---------------------------------------------------------------------------
@@ -111,7 +110,39 @@ if (LiaisonRS!=NULL) {
 
 	else {
 	ResultSendReceive->Text = Buf_reception; //affiche message recu
+	AnsiString trame = AnsiString(Buf_reception).Trim();
+	//-----Connexion------
+	if (trame=="OKConnect") {
+	Application->MessageBox(L"Connecté",L"Etat",MB_OK);
 	}
+	if (trame=="NOConnect") {
+	Application->MessageBox(L"Mot de passe ou nom d'utilisateur incorrect",L"Etat",MB_OK);
+	}
+	if (trame=="Denied") {
+	Application->MessageBox(L"Vous manquez des permissions nécessaires pour cette commande",L"Etat",MB_OK);
+	}
+	//-----Lecture------
+	//Pas de OKRead, on envoie directement les données
+	if (trame=="NORead") {
+	Application->MessageBox(L"Impossible de trouver les données spécifiées",L"Etat",MB_OK);
+	}
+	//-----Edition------
+	if (trame=="OKEdit") {
+	Application->MessageBox(L"Les données ont été modifiées",L"Etat",MB_OK);
+	}
+	if (trame=="NOEdit") {
+	Application->MessageBox(L"Impossible de modifier les données spécifiées",L"Etat",MB_OK);
+	}
+	//-----Suppression------
+	if (trame=="OKDel") {
+	Application->MessageBox(L"Les données ont été supprimées",L"Etat",MB_OK);
+	}
+	if (trame=="NODel") {
+	Application->MessageBox(L"Impossible de supprimer les données spécifiées",L"Etat",MB_OK);
+	}
+	//-----------------
+	}
+
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
@@ -143,7 +174,6 @@ if (LiaisonRS!=NULL) {
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
 //---------------------------------------------------------------------------
-
 
 
 

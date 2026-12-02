@@ -3,7 +3,7 @@ object Interface: TInterface
   Top = 309
   Caption = 'Interface'
   ClientHeight = 613
-  ClientWidth = 610
+  ClientWidth = 648
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -17,7 +17,7 @@ object Interface: TInterface
   object Transmission: TGroupBox
     Left = 96
     Top = 144
-    Width = 417
+    Width = 457
     Height = 409
     Caption = 'Transmission'
     TabOrder = 0
@@ -91,8 +91,13 @@ object Interface: TInterface
       TabOrder = 7
       TextHint = 'Commandes'
       Items.Strings = (
-        'j'#39'irai au sous bois'
-        'un deux trois ')
+        'AJOUT'
+        'FIN'
+        'HELP'
+        'LISTE'
+        'LOGIN'
+        'MAJ'
+        'SUPPR')
     end
     object SendCommand: TButton
       Left = 240
@@ -104,8 +109,8 @@ object Interface: TInterface
       OnClick = SendCommandClick
     end
     object SettingsButton: TPanel
-      Left = 344
-      Top = 360
+      Left = 384
+      Top = 365
       Width = 70
       Height = 41
       Caption = 'Param'#232'tres'
@@ -115,7 +120,7 @@ object Interface: TInterface
   object Panel: TPanel
     Left = 96
     Top = 48
-    Width = 414
+    Width = 457
     Height = 57
     Caption = 'Client'
     Font.Charset = DEFAULT_CHARSET
