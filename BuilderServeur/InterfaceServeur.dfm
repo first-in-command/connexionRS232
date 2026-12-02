@@ -3,7 +3,7 @@ object Interface: TInterface
   Top = 0
   Caption = 'Interface'
   ClientHeight = 597
-  ClientWidth = 1112
+  ClientWidth = 599
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -17,7 +17,7 @@ object Interface: TInterface
     Left = 88
     Top = 144
     Width = 417
-    Height = 321
+    Height = 385
     Caption = 'Transmission'
     TabOrder = 0
     object EditSend: TEdit
@@ -65,7 +65,7 @@ object Interface: TInterface
     end
     object ButtonReceive: TButton
       Left = 130
-      Top = 168
+      Top = 178
       Width = 185
       Height = 25
       Caption = 'Reception'
@@ -74,11 +74,20 @@ object Interface: TInterface
     end
     object ResultSendReceive: TMemo
       Left = 130
-      Top = 199
+      Top = 209
       Width = 185
       Height = 89
       ReadOnly = True
       TabOrder = 6
+    end
+    object ButtonRespond: TButton
+      Left = 130
+      Top = 149
+      Width = 185
+      Height = 25
+      Caption = 'R'#233'pondre'
+      TabOrder = 7
+      OnClick = ButtonRespondClick
     end
   end
   object Panel: TPanel
