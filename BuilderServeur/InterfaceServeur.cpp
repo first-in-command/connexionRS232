@@ -12,6 +12,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <IOUtils.hpp>
+#include <ShellAPI.h>
 //---------------------------------------------------------------------------
 #pragma package(smart_init)
 #pragma resource "*.dfm"
@@ -129,6 +130,10 @@ if (LiaisonRS!=NULL) {
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	Application->MessageBox(L"Envoi de la requête de connexion.",L"Etat",MB_OK);
+	String pythonExe = L"C:\\Python39\\python.exe";
+	String pythonfile = L"TransfertCSV.py";
+	String pythonpath = dir+pythonfile;
+	ShellExecuteW(NULL, L"open", pythonExe.c_str(), pythonpath.c_str(), NULL, SW_SHOWNORMAL);
 	}
 
 	else if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR")){

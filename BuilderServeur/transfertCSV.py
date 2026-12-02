@@ -39,6 +39,11 @@ with open(path+"\\Debug\\Builderdata.csv", "r") as csv_file:
             print("Erreur lors de la transmission")
         elif line[0]=="LOGIN":
             print(login(line[1],line[2]))
+            result = [["ouaf","ouaf","ouaf"],["ouaf","ouaf","ouaf"],["ouaf","ouaf","ouaf"]]
+            with open(path+"\\Debug\\test.csv","w", newline="", encoding="utf-8")as test_file:
+                csv_writer=csv.writer(test_file)
+                for line in result:
+                    csv_writer.writerow(line)
         elif line[0]=="LISTE":
             print()
         elif line[0]=="AJOUT":
