@@ -125,14 +125,19 @@ if (LiaisonRS!=NULL) {
 
 	//modifier pour prendre la première chaine de caractère avant un ;
 	//------Connexion------
-	//lire user + password
-	if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR")){
+	if (trame=="LOGIN"){
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	Application->MessageBox(L"Envoi de la requête de connexion.",L"Etat",MB_OK);
+	}
+
+	else if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR")){
 	DataCSV<<"Denied";
 	DataCSV.close();
 	Application->MessageBox(L"Permissions manquantes.",L"Etat",MB_OK);
 	}
 	//------Lire------
-	if (connected && trame=="LISTE")  {
+	else if (connected && trame=="LISTE")  {
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	Application->MessageBox(L"Envoi de la requête de lecture.",L"Etat",MB_OK);
