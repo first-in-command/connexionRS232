@@ -16,7 +16,7 @@ object Interface: TInterface
   TextHeight = 13
   object Transmission: TGroupBox
     Left = 96
-    Top = 144
+    Top = 152
     Width = 457
     Height = 409
     Caption = 'Transmission'
@@ -86,7 +86,6 @@ object Interface: TInterface
       Top = 120
       Width = 119
       Height = 21
-      Style = csDropDownList
       Sorted = True
       TabOrder = 7
       TextHint = 'Commandes'

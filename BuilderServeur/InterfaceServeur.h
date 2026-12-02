@@ -36,5 +36,6 @@ public:		// Déclarations utilisateur
 };
 //---------------------------------------------------------------------------
 extern PACKAGE TInterface *Interface;
+extern bool connected;
 //---------------------------------------------------------------------------
 #endif

@@ -16,6 +16,7 @@
 #pragma package(smart_init)
 #pragma resource "*.dfm"
 TInterface *Interface;
+bool connected = false;
 //---------------------------------------------------------------------------
 __fastcall TInterface::TInterface(TComponent* Owner)
 	: TForm(Owner)
@@ -119,10 +120,45 @@ if (LiaisonRS!=NULL) {
 	String filename =   L"Builderdata.csv";
 	String filepath =  dir + filename;
 	std::ofstream DataCSV(filepath.c_str());
+	AnsiString ASrecep = AnsiString(Buf_reception);
+	AnsiString trame = ASrecep.SubString(1, ASrecep.Pos(";") - 1);
+
+	//modifier pour prendre la première chaine de caractère avant un ;
+	//------Connexion------
+	//lire user + password
+	if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR")){
+	DataCSV<<"Denied";
+	DataCSV.close();
+	Application->MessageBox(L"Permissions manquantes.",L"Etat",MB_OK);
+	}
+	//------Lire------
+	if (connected && trame=="LISTE")  {
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	Application->MessageBox(L"Fichier créé contenant le message.",L"Etat",MB_OK);
+	Application->MessageBox(L"Envoi de la requête de lecture.",L"Etat",MB_OK);
 	}
+	//------Ajouter------
+	else if (connected && trame=="AJOUT")  {
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	Application->MessageBox(L"Envoi de la requête d'ajout.",L"Etat",MB_OK);
+	}
+	//------Modifier------
+	else if (connected && trame=="MAJ"){
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	Application->MessageBox(L"Envoi de la requête de modification.",L"Etat",MB_OK);
+	}
+	//------Supprimer------
+	else if (connected &&  trame=="SUPPR"){
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	Application->MessageBox(L"Envoi de la requête de suppression.",L"Etat",MB_OK);
+	}
+	//--------------------
+
+	}
+
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
