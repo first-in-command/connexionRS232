@@ -15,12 +15,12 @@ def login(user,password):
     for i in lines:
         if hach(user)==i.split(',')[0]:
             if hach(password.strip())==i.split(',')[1].strip():
-                ret='OKConnect '
+                ret='OKConnect'
             else:
-                ret='NOConnect '
+                ret='NOConnect'
     if ret=='':
-        ret='NOConnect '
-    file.close
+        ret='NOConnect'
+    file.close()
     return ret
 
 

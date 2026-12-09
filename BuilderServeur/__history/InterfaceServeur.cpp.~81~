@@ -127,96 +127,42 @@ Application->MessageBox(L"Ouvrez un port en premier lieu", L"Erreur", MB_OK);
 
 void __fastcall TInterface::Timer1Timer(TObject *Sender)
 {
-//met le serveur en écoute permanente
+//AAAAAAAAAAAA
+if (LiaisonRS==NULL) {
+	Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
+	return;
+	}
 
 char Message[100];
 char *Buf_reception;
+char Buf_emission[100];
 unsigned int delai=100; //delai d'attente 100ms par defaut (ne pas mettre un temps trop court)
-if (LiaisonRS!=NULL) {
-	sprintf(Message,"Ecoute toutes les %lf secondes.",(float)delai/1000);
-	ResultSendReceive->Text=Message;
-	Refresh(); // rafraichissement de l'IHM pour affichage immédiat du message
-	Buf_reception=LiaisonRS->RecevoirTrame(delai); // reception de la trame RS232
-	ResultSendReceive->Text = Buf_reception; //affiche message recu
-	String dir = ExtractFilePath(Application->ExeName);
-	String filename =   L"Builderdata.csv";
-	String filepath =  dir + filename;
-	AnsiString ASrecep = AnsiString(Buf_reception);
-	AnsiString trame = ASrecep.SubString(1, ASrecep.Pos(";") - 1);
+String dir = ExtractFilePath(Application->ExeName);
+String filepath =  dir + L"Builderdata.csv";
 
-	//-------------------------COMMANDES-------------------------//
-	//LastEx doesnt allow same commands twice in a row - may fix this later (but why would you do this ?) -- seems hard to fix
-	//Need to remove a lot of MessageBox
-	//------Connexion------
-	if (trame=="LOGIN" && LastEx!=ASrecep){
-	LastEx=ASrecep;
-	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<Buf_reception;
-	DataCSV.close();
-	String pythonfile = L"TransfertCSV.py";;
-	String command = "py "+dir+pythonfile;
-	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
-	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
-    //Emission
-	char Buf_emission[100];
-	lstrcpy(Buf_emission,resultat.t_str());
-	LiaisonRS->EmettreTrame(Buf_emission);
-	if (resultat=="OKConnect ") {
-	connected=true;
+sprintf(Message,"Ecoute toutes les %lf secondes.",(float)delai/1000);
+ResultSendReceive->Text=Message;
+Refresh();
 
-	}
-
-	}//fin LOGIN
-
-	else if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR") && LastEx!=ASrecep){
-	LastEx=ASrecep;
-	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<"Denied";
-	DataCSV.close();
-	Application->MessageBox(L"Permissions manquantes.",L"Etat",MB_OK);
-	}
-	//------Lire------
-	else if (connected && trame=="LISTE" && LastEx!=ASrecep)  {
-	LastEx=ASrecep;
-	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<Buf_reception;
-	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête de lecture.",L"Etat",MB_OK);
-	}
-	//------Ajouter------
-	else if (connected && trame=="AJOUT" && LastEx!=ASrecep)  {
-	LastEx=ASrecep;
-	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<Buf_reception;
-	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête d'ajout.",L"Etat",MB_OK);
-	}
-	//------Modifier------
-	else if (connected && trame=="MAJ" && LastEx!=ASrecep){
-	LastEx=ASrecep;
-	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<Buf_reception;
-	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête de modification.",L"Etat",MB_OK);
-	}
-	//------Supprimer------
-	else if (connected &&  trame=="SUPPR" && LastEx!=ASrecep){
-	LastEx=ASrecep;
-	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<Buf_reception;
-	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête de suppression.",L"Etat",MB_OK);
-	}
-	//------Terminer------
-	else if (trame=="FIN" && LastEx!=ASrecep){
-	LastEx=ASrecep;
-	Application->MessageBox(L"Fin de transmission",L"Etat",MB_OK);
-	Timer1->Enabled=false;
-	}
-	//--------------------
-	}
-else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
-
+//Reception
+Buf_reception=LiaisonRS->RecevoirTrame(delai);
+AnsiString ASRecep = AnsiString(Buf_reception);
+//Cas ou trame vide/similaire à précedemment
+if (ASRecep== "" || ASRecep == LastEx) 	return;
+LastEx=ASRecep;
+//Ajout dans le fichier
+std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
+DataCSV<<Buf_reception;
+DataCSV.close();
+//Execution du script python
+String pythonfile = L"TransfertCSV.py";;
+String command = "py "+dir+pythonfile;
+_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
+String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+resultat += "\n";
+//Emission
+lstrcpy(Buf_emission,resultat.t_str());
+LiaisonRS->EmettreTrame(Buf_emission);
 }
 //---------------------------------------------------------------------------
 

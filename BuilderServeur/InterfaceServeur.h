@@ -14,22 +14,15 @@ class TInterface : public TForm
 {
 __published:	// Composants gérés par l'EDI
 	TGroupBox *Transmission;
-	TEdit *EditSend;
 	TButton *Init;
 	TButton *Close;
 	TRadioButton *PortOnOff;
-	TButton *ButtonSend;
-	TButton *ButtonReceive;
-	TMemo *ResultSendReceive;
 	TPanel *Panel;
-	TButton *ButtonRespond;
 	TButton *ListenButton;
 	TTimer *Timer1;
+	TMemo *ResultSendReceive;
 	void __fastcall InitClick(TObject *Sender);
 	void __fastcall CloseClick(TObject *Sender);
-	void __fastcall ButtonSendClick(TObject *Sender);
-	void __fastcall ButtonReceiveClick(TObject *Sender);
-	void __fastcall ButtonRespondClick(TObject *Sender);
 	void __fastcall ListenButtonClick(TObject *Sender);
 	void __fastcall Timer1Timer(TObject *Sender);
 
