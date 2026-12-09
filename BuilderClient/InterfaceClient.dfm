@@ -24,7 +24,7 @@ object Interface: TInterface
     object EditSend: TEdit
       Left = 128
       Top = 70
-      Width = 119
+      Width = 106
       Height = 21
       TabStop = False
       TabOrder = 0
@@ -84,7 +84,7 @@ object Interface: TInterface
     object CommandBox: TComboBox
       Left = 128
       Top = 120
-      Width = 119
+      Width = 106
       Height = 21
       Sorted = True
       TabOrder = 7

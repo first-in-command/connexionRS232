@@ -208,20 +208,11 @@ char Message[100];
 char *Buf_reception;
 unsigned int delai=100; //delai d'attente 100ms par defaut (ne pas mettre un temps trop court)
 if (LiaisonRS!=NULL) {
-	while(True){ //comme une impression de dysfonctionnement
+	while(True){ //the program doesnt like to run a while True loop, might show "not responding"
 	sprintf(Message,"Ecoute toutes les %lf secondes.",(float)delai/1000);
 	ResultSendReceive->Text=Message;
 	Refresh(); // rafraichissement de l'IHM pour affichage immédiat du message
 	Buf_reception=LiaisonRS->RecevoirTrame(delai); // reception de la trame RS232
-	int  NbCaractRecus=strlen(Buf_reception);
-	if(NbCaractRecus==0)
-	{
-		Application->MessageBox(L"this shouldnt show",L"test",MB_OK);
-		strcpy(Buf_reception,"En écoute...");
-		ResultSendReceive->Text = Buf_reception; //affiche message recu
-	}
-
-	else {
 	ResultSendReceive->Text = Buf_reception; //affiche message recu
 	String dir = ExtractFilePath(Application->ExeName);
 	String filename =   L"Builderdata.csv";
@@ -231,10 +222,10 @@ if (LiaisonRS!=NULL) {
 	AnsiString trame = ASrecep.SubString(1, ASrecep.Pos(";") - 1);
 
 	//-------------------------COMMANDES-------------------------//
-	//check to see if the command isnt already executed (or else stuck) -- LastEx in if conditions
+	//LastEx doesnt allow same commands twice in a row - may fix this later (but why would you do this ?) -- seems hard to fix
 	//------Connexion------
-	if (trame=="LOGIN" && LastEx!=trame){
-	LastEx=trame;
+	if (trame=="LOGIN" && LastEx!=ASrecep){
+	LastEx=ASrecep;
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	Application->MessageBox(L"Envoi de la requête de connexion.",L"Etat",MB_OK);
@@ -244,47 +235,46 @@ if (LiaisonRS!=NULL) {
 	ShellExecuteW(NULL, L"open", pythonexe.c_str(), pythonpath.c_str(), NULL, SW_SHOWNORMAL);
 	}
 
-	else if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR") && LastEx!=trame){
-	LastEx=trame;
+	else if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR") && LastEx!=ASrecep){
+	LastEx=ASrecep;
 	DataCSV<<"Denied";
 	DataCSV.close();
 	Application->MessageBox(L"Permissions manquantes.",L"Etat",MB_OK);
 	}
 	//------Lire------
-	else if (connected && trame=="LISTE" && LastEx!=trame)  {
-	LastEx=trame;
+	else if (connected && trame=="LISTE" && LastEx!=ASrecep)  {
+	LastEx=ASrecep;
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	Application->MessageBox(L"Envoi de la requête de lecture.",L"Etat",MB_OK);
 	}
 	//------Ajouter------
-	else if (connected && trame=="AJOUT" && LastEx!=trame)  {
-	LastEx=trame;
+	else if (connected && trame=="AJOUT" && LastEx!=ASrecep)  {
+	LastEx=ASrecep;
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	Application->MessageBox(L"Envoi de la requête d'ajout.",L"Etat",MB_OK);
 	}
 	//------Modifier------
-	else if (connected && trame=="MAJ" && LastEx!=trame){
-	LastEx=trame;
+	else if (connected && trame=="MAJ" && LastEx!=ASrecep){
+	LastEx=ASrecep;
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	Application->MessageBox(L"Envoi de la requête de modification.",L"Etat",MB_OK);
 	}
 	//------Supprimer------
-	else if (connected &&  trame=="SUPPR" && LastEx!=trame){
-	LastEx=trame;
+	else if (connected &&  trame=="SUPPR" && LastEx!=ASrecep){
+	LastEx=ASrecep;
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	Application->MessageBox(L"Envoi de la requête de suppression.",L"Etat",MB_OK);
 	}
 	//------Terminer------
-	else if (trame=="FIN" && LastEx!=trame){
-	LastEx=trame;
+	else if (trame=="FIN" && LastEx!=ASrecep){
+	LastEx=ASrecep;
 	break;
 	}
 	//--------------------
-	}
 	}//fin while(true)
 	Application->MessageBox(L"Fin de transmission",L"Etat",MB_OK);
 	}
