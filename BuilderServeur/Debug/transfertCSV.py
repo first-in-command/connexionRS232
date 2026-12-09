@@ -56,9 +56,18 @@ def main():
             datacsv.close()
         else: 
             datacsv=open(path+'\\Builderdata.csv','w')
-            datacsv.write('LOGIN prend 2 arguments -> '+ str(len(content)-1) +' donné(s).')
+            datacsv.write('LOGIN prend 2 arguments -> '+ str(len(content)-1) +' donné(s). ')
             datacsv.close() 
+    elif trame=='FIN':
+        datacsv=open(path+'\\Builderdata.csv','w')
+        datacsv.write('Fin de transmission !')
+        datacsv.close()
     #faire les autres commandes
+    else: #cas ou la commande n'est pas reconnue
+        datacsv=open(path+'\\Builderdata.csv','w')
+        datacsv.write('Commande non reconnue. ') 
+        datacsv.close() 
+
 
 
 main()

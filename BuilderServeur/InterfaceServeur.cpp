@@ -157,16 +157,15 @@ if (LiaisonRS!=NULL) {
 	String command = "py "+dir+pythonfile;
 	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
 	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+    //Emission
 	char Buf_emission[100];
 	lstrcpy(Buf_emission,resultat.t_str());
 	LiaisonRS->EmettreTrame(Buf_emission);
-	if (resultat=="OKConnect ") {
+	if (resultat=="OKConnect ")
 	connected=true;
-
-	}
-
 	}//fin LOGIN
 
+	//------Sans permissions------
 	else if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR") && LastEx!=ASrecep){
 	LastEx=ASrecep;
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
@@ -180,7 +179,17 @@ if (LiaisonRS!=NULL) {
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête de lecture.",L"Etat",MB_OK);
+	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	String pythonfile = L"TransfertCSV.py";;
+	String command = "py "+dir+pythonfile;
+	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
+	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+	//Emission
+	char Buf_emission[100];
+	lstrcpy(Buf_emission,resultat.t_str());
+	LiaisonRS->EmettreTrame(Buf_emission);
 	}
 	//------Ajouter------
 	else if (connected && trame=="AJOUT" && LastEx!=ASrecep)  {
@@ -188,7 +197,17 @@ if (LiaisonRS!=NULL) {
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête d'ajout.",L"Etat",MB_OK);
+	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	String pythonfile = L"TransfertCSV.py";;
+	String command = "py "+dir+pythonfile;
+	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
+	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+	//Emission
+	char Buf_emission[100];
+	lstrcpy(Buf_emission,resultat.t_str());
+	LiaisonRS->EmettreTrame(Buf_emission);
 	}
 	//------Modifier------
 	else if (connected && trame=="MAJ" && LastEx!=ASrecep){
@@ -196,7 +215,17 @@ if (LiaisonRS!=NULL) {
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête de modification.",L"Etat",MB_OK);
+	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	String pythonfile = L"TransfertCSV.py";;
+	String command = "py "+dir+pythonfile;
+	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
+	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+	//Emission
+	char Buf_emission[100];
+	lstrcpy(Buf_emission,resultat.t_str());
+	LiaisonRS->EmettreTrame(Buf_emission);
 	}
 	//------Supprimer------
 	else if (connected &&  trame=="SUPPR" && LastEx!=ASrecep){
@@ -204,12 +233,32 @@ if (LiaisonRS!=NULL) {
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête de suppression.",L"Etat",MB_OK);
+	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	String pythonfile = L"TransfertCSV.py";;
+	String command = "py "+dir+pythonfile;
+	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
+	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+	//Emission
+	char Buf_emission[100];
+	lstrcpy(Buf_emission,resultat.t_str());
+	LiaisonRS->EmettreTrame(Buf_emission);
 	}
 	//------Terminer------
 	else if (trame=="FIN" && LastEx!=ASrecep){
 	LastEx=ASrecep;
-	Application->MessageBox(L"Fin de transmission",L"Etat",MB_OK);
+	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
+	DataCSV<<Buf_reception;
+	DataCSV.close();
+	String pythonfile = L"TransfertCSV.py";;
+	String command = "py "+dir+pythonfile;
+	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
+	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+	//Emission
+	char Buf_emission[100];
+	lstrcpy(Buf_emission,resultat.t_str());
+	LiaisonRS->EmettreTrame(Buf_emission);
 	Timer1->Enabled=false;
 	}
 	//--------------------
