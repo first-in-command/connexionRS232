@@ -94,7 +94,7 @@ void __fastcall TInterface::ButtonReceiveClick(TObject *Sender)
 {
 if (LiaisonRS!=NULL) {
 	char Message[100];
-	char Buf_reception;
+	char *Buf_reception;
 	unsigned int delai=1000; //delai d'attente 100ms par defaut (ne pas mettre un temps trop court)
 	sprintf(Message,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
 	ResultSendReceive->Text=Message;
@@ -149,12 +149,15 @@ else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 
 //---------------------------------------------------------------------------
 
-void __fastcall TInterface::SendCommandClick(TObject *Sender)
+void __fastcall TInterface::SendCommandClick(TObject *Sender)  //on va tout mettre ici
 {
 if (LiaisonRS!=NULL) {
 
 	char Buf_emission[100];
+	char *Buf_reception;
 	unsigned long nbCaractEmis;
+	unsigned int delai=100;
+	char Message[100];
 	wchar_t message[]=L"Defaut d'emission sur le COM !!";
 
 	// Preparation de la chaine envoyee (100 caracteres maxi)
@@ -170,7 +173,27 @@ if (LiaisonRS!=NULL) {
 		//message erreur
 		Application->MessageBox(message, NULL, MB_OK);
 	}
+
+	//Reception
+
+	sprintf(Message,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
+	ResultSendReceive->Text=Message;
+	Refresh(); // rafraichissement de l'IHM pour affichage immédiat du message
+
+	Buf_reception=LiaisonRS->RecevoirTrame(delai); // reception de la tramme RS232
+	int  NbCaractRecus=strlen(Buf_reception);
+	if(NbCaractRecus==0)
+	{
+		strcpy(Buf_reception,"Erreur de transmission. ");
+		ResultSendReceive->Text = Buf_reception; //affiche message recu
+	}
+
+	else {
+	ResultSendReceive->Text = Buf_reception; //affiche message recu
+	AnsiString trame = AnsiString(Buf_reception).Trim();
+
 }
+    }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
 //---------------------------------------------------------------------------

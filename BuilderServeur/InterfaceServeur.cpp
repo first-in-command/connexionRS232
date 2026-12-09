@@ -153,16 +153,13 @@ if (LiaisonRS!=NULL) {
 	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête de connexion.",L"Etat",MB_OK);
 	String pythonfile = L"TransfertCSV.py";;
 	String command = "py "+dir+pythonfile;
 	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
 	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
-	char Buf_emission[100]
+	char Buf_emission[100];
 	lstrcpy(Buf_emission,resultat.t_str());
 	LiaisonRS->EmettreTrame(Buf_emission);
-
-	Application->MessageBox(L"héhé",L"Info",MB_OK);
 
 	}//fin LOGIN
 

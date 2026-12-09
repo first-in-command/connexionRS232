@@ -17,9 +17,9 @@ def login(user,password):
             if hach(password.strip())==i.split(',')[1].strip():
                 ret='OKConnect '
             else:
-                ret='NOConnect'
+                ret='NOConnect '
     if ret=='':
-        ret='pas d\'utilisateur correspondant'
+        ret='NOConnect '
     file.close
     return ret
 
@@ -47,6 +47,7 @@ def main():
     content=datacsv.read().split(';')
     trame=content[0]
     datacsv.close()
+    #Le dernier caractère n'est pas transmis, d'ou l'espace après les chaines de résultats. Je n'ai plus la raison de la suppression de ce caractère, ca me reviendra peut etre ! (probablement la suppression d'un \n)
     #------COMMANDES------
     if trame=='LOGIN':
         if len(content)==3:
