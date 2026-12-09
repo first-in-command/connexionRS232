@@ -156,7 +156,7 @@ if (LiaisonRS!=NULL) {
 	char Buf_emission[100];
 	char *Buf_reception;
 	unsigned long nbCaractEmis;
-	unsigned int delai=100;
+	unsigned int delai=500;
 	char Message[100];
 	wchar_t message[]=L"Defaut d'emission sur le COM !!";
 
@@ -175,6 +175,8 @@ if (LiaisonRS!=NULL) {
 	}
 
 	//Reception
+	Sleep(1000)
+	//dodo (sinon grosses erreurs de synchro)
 
 	sprintf(Message,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
 	ResultSendReceive->Text=Message;

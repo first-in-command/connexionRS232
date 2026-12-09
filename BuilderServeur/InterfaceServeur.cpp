@@ -160,6 +160,10 @@ if (LiaisonRS!=NULL) {
 	char Buf_emission[100];
 	lstrcpy(Buf_emission,resultat.t_str());
 	LiaisonRS->EmettreTrame(Buf_emission);
+	if (resultat=="OKConnect ") {
+	connected=true;
+
+	}
 
 	}//fin LOGIN
 

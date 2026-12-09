@@ -146,19 +146,26 @@ if (LiaisonRS!=NULL) {
 
 	//-------------------------COMMANDES-------------------------//
 	//LastEx doesnt allow same commands twice in a row - may fix this later (but why would you do this ?) -- seems hard to fix
+	//Need to remove a lot of MessageBox
 	//------Connexion------
 	if (trame=="LOGIN" && LastEx!=ASrecep){
 	LastEx=ASrecep;
 	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	Application->MessageBox(L"Envoi de la requête de connexion.",L"Etat",MB_OK);
 	String pythonfile = L"TransfertCSV.py";;
 	String command = "py "+dir+pythonfile;
 	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
 	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
-	Application->MessageBox(resultat.c_str(),L"Info",MB_OK);
+	char Buf_emission[100];
+	lstrcpy(Buf_emission,resultat.t_str());
+	LiaisonRS->EmettreTrame(Buf_emission);
+	if (resultat=="OKConnect") {
+	Application->MessageBox(L"ES",L"EY",MB_OK);
+
 	}
+
+	}//fin LOGIN
 
 	else if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR") && LastEx!=ASrecep){
 	LastEx=ASrecep;
@@ -208,7 +215,6 @@ if (LiaisonRS!=NULL) {
 	//--------------------
 	}
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
-
 
 }
 //---------------------------------------------------------------------------

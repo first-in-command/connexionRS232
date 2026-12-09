@@ -1,6 +1,6 @@
 ﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 		<PropertyGroup>
-			<ProjectGuid>{8C9D2F16-4CBC-48C1-8B1B-7F1E1A1A1D70}</ProjectGuid>
+			<ProjectGuid>{F165C0FB-7FFF-4A7E-93D5-9F47062135CC}</ProjectGuid>
 		</PropertyGroup>
 		<ItemGroup>
 			<Projects Include="BuilderClient\ProjetClient.cbproj">
