@@ -92,9 +92,9 @@ object Interface: TInterface
     end
     object ListenButton: TButton
       Left = 130
-      Top = 89
+      Top = 66
       Width = 185
-      Height = 25
+      Height = 48
       Caption = 'Ecoute'
       TabOrder = 8
       OnClick = ListenButtonClick

@@ -1,9 +1,9 @@
 object Interface: TInterface
-  Left = 0
-  Top = 0
+  Left = 660
+  Top = 187
   Caption = 'Interface'
   ClientHeight = 597
-  ClientWidth = 1112
+  ClientWidth = 599
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -11,19 +11,20 @@ object Interface: TInterface
   Font.Name = 'Tahoma'
   Font.Style = []
   OldCreateOrder = False
+  Position = poDesigned
   PixelsPerInch = 96
   TextHeight = 13
   object Transmission: TGroupBox
     Left = 88
     Top = 144
     Width = 417
-    Height = 321
+    Height = 385
     Caption = 'Transmission'
     TabOrder = 0
     object EditSend: TEdit
       Left = 130
       Top = 120
-      Width = 119
+      Width = 112
       Height = 21
       TabStop = False
       TabOrder = 0
@@ -65,7 +66,7 @@ object Interface: TInterface
     end
     object ButtonReceive: TButton
       Left = 130
-      Top = 168
+      Top = 178
       Width = 185
       Height = 25
       Caption = 'Reception'
@@ -74,11 +75,29 @@ object Interface: TInterface
     end
     object ResultSendReceive: TMemo
       Left = 130
-      Top = 199
+      Top = 209
       Width = 185
       Height = 89
       ReadOnly = True
       TabOrder = 6
+    end
+    object ButtonRespond: TButton
+      Left = 130
+      Top = 149
+      Width = 185
+      Height = 25
+      Caption = 'R'#233'pondre'
+      TabOrder = 7
+      OnClick = ButtonRespondClick
+    end
+    object ListenButton: TButton
+      Left = 130
+      Top = 89
+      Width = 185
+      Height = 25
+      Caption = 'Ecoute'
+      TabOrder = 8
+      OnClick = ListenButtonClick
     end
   end
   object Panel: TPanel
@@ -94,5 +113,12 @@ object Interface: TInterface
     Font.Style = [fsBold, fsItalic]
     ParentFont = False
     TabOrder = 1
+  end
+  object Timer1: TTimer
+    Enabled = False
+    Interval = 100
+    OnTimer = Timer1Timer
+    Left = 448
+    Top = 240
   end
 end

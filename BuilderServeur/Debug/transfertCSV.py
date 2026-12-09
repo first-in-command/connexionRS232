@@ -15,9 +15,9 @@ def login(user,password):
     for i in lines:
         if hach(user)==i.split(',')[0]:
             if hach(password.strip())==i.split(',')[1].strip():
-                ret='succès'
+                ret='OKConnect '
             else:
-                ret='mauvais mot de passe'
+                ret='NOConnect'
     if ret=='':
         ret='pas d\'utilisateur correspondant'
     file.close

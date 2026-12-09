@@ -94,7 +94,7 @@ void __fastcall TInterface::ButtonReceiveClick(TObject *Sender)
 {
 if (LiaisonRS!=NULL) {
 	char Message[100];
-	char *Buf_reception;
+	char Buf_reception;
 	unsigned int delai=1000; //delai d'attente 100ms par defaut (ne pas mettre un temps trop court)
 	sprintf(Message,"attente %.1f secondes d'une trame terminée par return",(float)delai/1000);
 	ResultSendReceive->Text=Message;

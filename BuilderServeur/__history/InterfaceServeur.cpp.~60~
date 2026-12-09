@@ -80,7 +80,7 @@ void __fastcall TInterface::ButtonSendClick(TObject *Sender)
 Application->MessageBox(L"Obsolète !!!",L"Erreur",MB_OK);
 }
 //---------------------------------------------------------------------------
-void __fastcall TInterface::ButtonReceiveClick(TObject *Sender)//obsolète !! utiliser Ecoute plutot
+void __fastcall TInterface::ButtonReceiveClick(TObject *Sender)
 {
 Application->MessageBox(L"Obsolète !!!",L"Erreur",MB_OK);
 }
@@ -121,7 +121,6 @@ if (LiaisonRS!=NULL)
 else
 Application->MessageBox(L"Ouvrez un port en premier lieu", L"Erreur", MB_OK);
 
-
 }
 //---------------------------------------------------------------------------
 
@@ -147,6 +146,7 @@ if (LiaisonRS!=NULL) {
 
 	//-------------------------COMMANDES-------------------------//
 	//LastEx doesnt allow same commands twice in a row - may fix this later (but why would you do this ?) -- seems hard to fix
+	//Need to remove a lot of MessageBox
 	//------Connexion------
 	if (trame=="LOGIN" && LastEx!=ASrecep){
 	LastEx=ASrecep;
@@ -154,10 +154,12 @@ if (LiaisonRS!=NULL) {
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	Application->MessageBox(L"Envoi de la requête de connexion.",L"Etat",MB_OK);
-	String pythonexe = L"C:\\Python39\\python.exe";
-	String pythonfile = L"TransfertCSV.py";
-	String pythonpath = dir+pythonfile;
-	ShellExecuteW(NULL, L"open", pythonexe.c_str(), pythonpath.c_str(), dir.c_str(), SW_SHOWNORMAL);
+	String pythonfile = L"TransfertCSV.py";;
+	String command = "py "+dir+pythonfile;
+	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
+	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+	Application->MessageBox(resultat.c_str(),L"Info",MB_OK);
+
 	}
 
 	else if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR") && LastEx!=ASrecep){

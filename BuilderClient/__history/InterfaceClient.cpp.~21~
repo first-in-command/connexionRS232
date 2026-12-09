@@ -1,5 +1,4 @@
 //---------------------------------------------------------------------------
-
 #include <vcl.h>
 #pragma hdrstop
 #include <stdio.h>
@@ -41,7 +40,6 @@ char config[100]=""; // chaine pour informer de la config
 LiaisonRS= new CRS232(COM_choisi,vitesse,parite,nbreBits,nbreStop,protocole);//Creation d'un objet dynamique "LiaisonRS"
 if (LiaisonRS->etatPort==1)
 {
-
 	Application->MessageBox(L"Port Ouvert", L"Etat", MB_OK);
 	PortOnOff->Checked=true;
 }
@@ -56,46 +54,15 @@ else
 //---------------------------------------------------------------------------
 void __fastcall TInterface::CloseClick(TObject *Sender)
 {
-
 if (LiaisonRS!=NULL) {
-
 	delete LiaisonRS;
 	LiaisonRS=NULL;
 	PortOnOff->Checked=false;
 	Application->MessageBox(L"Fermeture du port",L"Etat",MB_OK);
 }
-
 else Application->MessageBox(L"Aucun port ouvert",L"Erreur",MB_OK);
 }
 
-//---------------------------------------------------------------------------
-void __fastcall TInterface::ConnexionButtonClick(TObject *Sender)
-{
-	std::map<String, String> userpassword;   //Dictionnaire d'utilisateur mot de passe --temp--
-	userpassword[L"hello"] = L"world";
-	userpassword[L"admin"] = L"admin";
-
-	String userinput = UserEdit->Text;
-	String passwordinput = PasswordEdit->Text;
-	std::map<String, String>::iterator it = userpassword.find(userinput);
-
-	if (it != userpassword.end()) {
-		if (passwordinput == it->second) {
-			ResultConnexion->Lines->Text = L"Connecté.";
-			Screen->Cursor = crHourGlass;
-			Application->ProcessMessages();
-			Sleep(1000);
-			Screen->Cursor = crDefault;
-			//rajouter du contenu une fois la connexion effectuée (déconnexion, ...)
-		}
-		else {
-			ResultConnexion->Lines->Text = L"Mot de passe incorrect.";
-		}
-	}
-	else {
-		ResultConnexion->Lines->Text = userinput + L" n'est pas un utilisateur valide.";
-	}
-}
 //---------------------------------------------------------------------------
 
 void __fastcall TInterface::ButtonSendClick(TObject *Sender)
@@ -143,7 +110,39 @@ if (LiaisonRS!=NULL) {
 
 	else {
 	ResultSendReceive->Text = Buf_reception; //affiche message recu
+	AnsiString trame = AnsiString(Buf_reception).Trim();
+	//-----Connexion------
+	if (trame=="OKConnect") {
+	Application->MessageBox(L"Connecté",L"Etat",MB_OK);
 	}
+	if (trame=="NOConnect") {
+	Application->MessageBox(L"Mot de passe ou nom d'utilisateur incorrect",L"Etat",MB_OK);
+	}
+	if (trame=="Denied") {
+	Application->MessageBox(L"Vous manquez des permissions nécessaires pour cette commande",L"Etat",MB_OK);
+	}
+	//-----Lecture------
+	//Pas de OKRead, on envoie directement les données
+	if (trame=="NORead") {
+	Application->MessageBox(L"Impossible de trouver les données spécifiées",L"Etat",MB_OK);
+	}
+	//-----Edition------
+	if (trame=="OKEdit") {
+	Application->MessageBox(L"Les données ont été modifiées",L"Etat",MB_OK);
+	}
+	if (trame=="NOEdit") {
+	Application->MessageBox(L"Impossible de modifier les données spécifiées",L"Etat",MB_OK);
+	}
+	//-----Suppression------
+	if (trame=="OKDel") {
+	Application->MessageBox(L"Les données ont été supprimées",L"Etat",MB_OK);
+	}
+	if (trame=="NODel") {
+	Application->MessageBox(L"Impossible de supprimer les données spécifiées",L"Etat",MB_OK);
+	}
+	//-----------------
+	}
+
 }
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
@@ -175,4 +174,6 @@ if (LiaisonRS!=NULL) {
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 }
 //---------------------------------------------------------------------------
+
+
 

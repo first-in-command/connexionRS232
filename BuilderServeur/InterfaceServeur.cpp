@@ -158,8 +158,13 @@ if (LiaisonRS!=NULL) {
 	String command = "py "+dir+pythonfile;
 	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
 	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
-	Application->MessageBox(resultat.c_str(),L"Info",MB_OK);
-	}
+	char Buf_emission[100]
+	lstrcpy(Buf_emission,resultat.t_str());
+	LiaisonRS->EmettreTrame(Buf_emission);
+
+	Application->MessageBox(L"héhé",L"Info",MB_OK);
+
+	}//fin LOGIN
 
 	else if (!connected && (trame=="LISTE" || trame=="AJOUT" || trame=="MAJ" || trame=="SUPPR") && LastEx!=ASrecep){
 	LastEx=ASrecep;
@@ -209,7 +214,6 @@ if (LiaisonRS!=NULL) {
 	//--------------------
 	}
 else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
-
 
 }
 //---------------------------------------------------------------------------
