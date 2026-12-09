@@ -23,11 +23,13 @@ __published:	// Composants gérés par l'EDI
 	TMemo *ResultSendReceive;
 	TPanel *Panel;
 	TButton *ButtonRespond;
+	TButton *ListenButton;
 	void __fastcall InitClick(TObject *Sender);
 	void __fastcall CloseClick(TObject *Sender);
 	void __fastcall ButtonSendClick(TObject *Sender);
 	void __fastcall ButtonReceiveClick(TObject *Sender);
 	void __fastcall ButtonRespondClick(TObject *Sender);
+	void __fastcall ListenButtonClick(TObject *Sender);
 
 private:	// Déclarations utilisateur
 public:		// Déclarations utilisateur

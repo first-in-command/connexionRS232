@@ -2,8 +2,8 @@ object Interface: TInterface
   Left = 0
   Top = 0
   Caption = 'Interface'
-  ClientHeight = 613
-  ClientWidth = 1081
+  ClientHeight = 597
+  ClientWidth = 599
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -17,13 +17,13 @@ object Interface: TInterface
     Left = 88
     Top = 144
     Width = 417
-    Height = 321
+    Height = 385
     Caption = 'Transmission'
     TabOrder = 0
     object EditSend: TEdit
       Left = 130
       Top = 120
-      Width = 119
+      Width = 112
       Height = 21
       TabStop = False
       TabOrder = 0
@@ -65,7 +65,7 @@ object Interface: TInterface
     end
     object ButtonReceive: TButton
       Left = 130
-      Top = 168
+      Top = 178
       Width = 185
       Height = 25
       Caption = 'Reception'
@@ -74,54 +74,34 @@ object Interface: TInterface
     end
     object ResultSendReceive: TMemo
       Left = 130
-      Top = 199
+      Top = 209
       Width = 185
       Height = 89
       ReadOnly = True
       TabOrder = 6
     end
-  end
-  object Connexion: TGroupBox
-    Left = 536
-    Top = 144
-    Width = 457
-    Height = 321
-    Caption = 'Connexion'
-    TabOrder = 1
-    object ConnexionButton: TButton
-      Left = 159
-      Top = 168
-      Width = 122
+    object ButtonRespond: TButton
+      Left = 130
+      Top = 149
+      Width = 185
       Height = 25
-      Caption = 'Connexion'
-      TabOrder = 0
-      OnClick = ConnexionButtonClick
+      Caption = 'R'#233'pondre'
+      TabOrder = 7
+      OnClick = ButtonRespondClick
     end
-    object UserEdit: TEdit
-      Left = 160
-      Top = 112
-      Width = 121
-      Height = 21
-      TabOrder = 1
-      TextHint = 'Nom d'#39'utilisateur'
-    end
-    object PasswordEdit: TEdit
-      Left = 160
-      Top = 139
-      Width = 121
-      Height = 21
-      ParentShowHint = False
-      ShowHint = True
-      TabOrder = 2
-      TextHint = 'Mot de Passe'
-    end
-    object ResultConnexion: TMemo
-      Left = 160
-      Top = 199
-      Width = 121
-      Height = 66
-      ReadOnly = True
-      TabOrder = 3
-    end
+  end
+  object Panel: TPanel
+    Left = 88
+    Top = 48
+    Width = 425
+    Height = 57
+    Caption = 'Serveur'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -21
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold, fsItalic]
+    ParentFont = False
+    TabOrder = 1
   end
 end

@@ -89,6 +89,15 @@ object Interface: TInterface
       TabOrder = 7
       OnClick = ButtonRespondClick
     end
+    object ListenButton: TButton
+      Left = 130
+      Top = 89
+      Width = 185
+      Height = 25
+      Caption = 'Ecoute'
+      TabOrder = 8
+      OnClick = ListenButtonClick
+    end
   end
   object Panel: TPanel
     Left = 88

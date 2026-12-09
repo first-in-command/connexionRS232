@@ -90,13 +90,13 @@ object Interface: TInterface
       TabOrder = 7
       TextHint = 'Commandes'
       Items.Strings = (
-        'AJOUT'
-        'FIN'
-        'HELP'
-        'LISTE'
-        'LOGIN'
-        'MAJ'
-        'SUPPR')
+        'AJOUT;'
+        'FIN;'
+        'HELP;'
+        'LISTE;'
+        'LOGIN;'
+        'MAJ;'
+        'SUPPR;')
     end
     object SendCommand: TButton
       Left = 240
