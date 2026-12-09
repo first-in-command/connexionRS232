@@ -183,9 +183,6 @@ if (LiaisonRS!=NULL) {
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<Buf_reception;
-	DataCSV.close();
 	String pythonfile = L"TransfertCSV.py";;
 	String command = "py "+dir+pythonfile;
 	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
@@ -199,9 +196,6 @@ if (LiaisonRS!=NULL) {
 	else if (connected && trame=="AJOUT" && LastEx!=ASrecep)  {
 	LastEx=ASrecep;
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<Buf_reception;
-	DataCSV.close();
-	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	String pythonfile = L"TransfertCSV.py";;
@@ -219,9 +213,6 @@ if (LiaisonRS!=NULL) {
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
-	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<Buf_reception;
-	DataCSV.close();
 	String pythonfile = L"TransfertCSV.py";;
 	String command = "py "+dir+pythonfile;
 	_wsystem(command.c_str()); //execute le script python en faisant appel au cmd
@@ -235,9 +226,6 @@ if (LiaisonRS!=NULL) {
 	else if (connected &&  trame=="SUPPR" && LastEx!=ASrecep){
 	LastEx=ASrecep;
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
-	DataCSV<<Buf_reception;
-	DataCSV.close();
-	std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<Buf_reception;
 	DataCSV.close();
 	String pythonfile = L"TransfertCSV.py";;
