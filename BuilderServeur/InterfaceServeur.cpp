@@ -171,7 +171,11 @@ if (LiaisonRS!=NULL) {
 	std::ofstream DataCSV(AnsiString(filepath).c_str(),std::ios::out | std::ios::trunc);
 	DataCSV<<"Denied";
 	DataCSV.close();
-	Application->MessageBox(L"Permissions manquantes.",L"Etat",MB_OK);
+	//legerement stupide
+	String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+	char Buf_emission[100];
+	lstrcpy(Buf_emission,resultat.t_str());
+	LiaisonRS->EmettreTrame(Buf_emission);
 	}
 	//------Lire------
 	else if (connected && trame=="LISTE" && LastEx!=ASrecep)  {
