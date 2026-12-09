@@ -14,12 +14,9 @@ class TInterface : public TForm
 {
 __published:	// Composants gérés par l'EDI
 	TGroupBox *Transmission;
-	TEdit *EditSend;
 	TButton *Init;
 	TButton *Close;
 	TRadioButton *PortOnOff;
-	TButton *ButtonSend;
-	TButton *ButtonReceive;
 	TMemo *ResultSendReceive;
 	TComboBox *CommandBox;
 	TButton *SendCommand;
@@ -27,8 +24,6 @@ __published:	// Composants gérés par l'EDI
 	TPanel *SettingsButton;
 	void __fastcall InitClick(TObject *Sender);
 	void __fastcall CloseClick(TObject *Sender);
-	void __fastcall ButtonSendClick(TObject *Sender);
-	void __fastcall ButtonReceiveClick(TObject *Sender);
 	void __fastcall SendCommandClick(TObject *Sender);
 
 private:	// Déclarations utilisateur

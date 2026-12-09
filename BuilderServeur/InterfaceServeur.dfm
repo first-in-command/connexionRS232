@@ -2,7 +2,7 @@ object Interface: TInterface
   Left = 660
   Top = 187
   Caption = 'Interface'
-  ClientHeight = 597
+  ClientHeight = 491
   ClientWidth = 599
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET

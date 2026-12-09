@@ -1,12 +1,12 @@
 ﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 		<PropertyGroup>
-			<ProjectGuid>{5A9D6A22-1551-44E8-86F4-ECA5D3C75AF1}</ProjectGuid>
+			<ProjectGuid>{550C71B8-303B-465C-B31B-12F600E2DD4E}</ProjectGuid>
 		</PropertyGroup>
 		<ItemGroup>
-			<Projects Include="BuilderClient\ProjetClient.cbproj">
+			<Projects Include="BuilderServeur\ProjetServeur.cbproj">
 				<Dependencies/>
 			</Projects>
-			<Projects Include="BuilderServeur\ProjetServeur.cbproj">
+			<Projects Include="BuilderClient\ProjetClient.cbproj">
 				<Dependencies/>
 			</Projects>
 		</ItemGroup>
@@ -17,15 +17,6 @@
 				<Default.Personality/>
 			</BorlandProject>
 		</ProjectExtensions>
-		<Target Name="ProjetClient">
-			<MSBuild Projects="BuilderClient\ProjetClient.cbproj"/>
-		</Target>
-		<Target Name="ProjetClient:Clean">
-			<MSBuild Targets="Clean" Projects="BuilderClient\ProjetClient.cbproj"/>
-		</Target>
-		<Target Name="ProjetClient:Make">
-			<MSBuild Targets="Make" Projects="BuilderClient\ProjetClient.cbproj"/>
-		</Target>
 		<Target Name="ProjetServeur">
 			<MSBuild Projects="BuilderServeur\ProjetServeur.cbproj"/>
 		</Target>
@@ -35,14 +26,23 @@
 		<Target Name="ProjetServeur:Make">
 			<MSBuild Targets="Make" Projects="BuilderServeur\ProjetServeur.cbproj"/>
 		</Target>
+		<Target Name="ProjetClient">
+			<MSBuild Projects="BuilderClient\ProjetClient.cbproj"/>
+		</Target>
+		<Target Name="ProjetClient:Clean">
+			<MSBuild Targets="Clean" Projects="BuilderClient\ProjetClient.cbproj"/>
+		</Target>
+		<Target Name="ProjetClient:Make">
+			<MSBuild Targets="Make" Projects="BuilderClient\ProjetClient.cbproj"/>
+		</Target>
 		<Target Name="Build">
-			<CallTarget Targets="ProjetClient;ProjetServeur"/>
+			<CallTarget Targets="ProjetServeur;ProjetClient"/>
 		</Target>
 		<Target Name="Clean">
-			<CallTarget Targets="ProjetClient:Clean;ProjetServeur:Clean"/>
+			<CallTarget Targets="ProjetServeur:Clean;ProjetClient:Clean"/>
 		</Target>
 		<Target Name="Make">
-			<CallTarget Targets="ProjetClient:Make;ProjetServeur:Make"/>
+			<CallTarget Targets="ProjetServeur:Make;ProjetClient:Make"/>
 		</Target>
 		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 	</Project>

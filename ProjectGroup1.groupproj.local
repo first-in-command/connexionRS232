@@ -2,6 +2,6 @@
 <BorlandProject>
   <Transactions/>
   <Default.Personality>
-    <Projects ActiveProject="ProjetServeur.exe"/>
+    <Projects ActiveProject="ProjetClient.exe"/>
   </Default.Personality>
 </BorlandProject>

@@ -1,9 +1,9 @@
 object Interface: TInterface
-  Left = 0
-  Top = 0
+  Left = 411
+  Top = 309
   Caption = 'Interface'
-  ClientHeight = 597
-  ClientWidth = 599
+  ClientHeight = 613
+  ClientWidth = 648
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -11,30 +11,23 @@ object Interface: TInterface
   Font.Name = 'Tahoma'
   Font.Style = []
   OldCreateOrder = False
+  Position = poDesigned
   PixelsPerInch = 96
   TextHeight = 13
   object Transmission: TGroupBox
-    Left = 88
-    Top = 144
-    Width = 417
-    Height = 385
+    Left = 96
+    Top = 152
+    Width = 457
+    Height = 369
     Caption = 'Transmission'
     TabOrder = 0
-    object EditSend: TEdit
-      Left = 130
-      Top = 120
-      Width = 119
-      Height = 21
-      TabStop = False
-      TabOrder = 0
-    end
     object Init: TButton
       Left = 16
       Top = 66
       Width = 75
       Height = 25
       Caption = 'Ouvrir'
-      TabOrder = 1
+      TabOrder = 0
       OnClick = InitClick
     end
     object Close: TButton
@@ -43,7 +36,7 @@ object Interface: TInterface
       Width = 75
       Height = 25
       Caption = 'Fermer'
-      TabOrder = 2
+      TabOrder = 1
       OnClick = CloseClick
     end
     object PortOnOff: TRadioButton
@@ -52,50 +45,57 @@ object Interface: TInterface
       Width = 113
       Height = 17
       Enabled = False
-      TabOrder = 3
-    end
-    object ButtonSend: TButton
-      Left = 248
-      Top = 118
-      Width = 67
-      Height = 25
-      Caption = 'Envoyer'
-      TabOrder = 4
-      OnClick = ButtonSendClick
-    end
-    object ButtonReceive: TButton
-      Left = 130
-      Top = 178
-      Width = 185
-      Height = 25
-      Caption = 'Reception'
-      TabOrder = 5
-      OnClick = ButtonReceiveClick
+      TabOrder = 2
     end
     object ResultSendReceive: TMemo
-      Left = 130
-      Top = 209
+      Left = 128
+      Top = 122
       Width = 185
       Height = 89
       ReadOnly = True
-      TabOrder = 6
+      TabOrder = 3
     end
-    object ButtonRespond: TButton
-      Left = 130
-      Top = 149
-      Width = 185
+    object CommandBox: TComboBox
+      Left = 128
+      Top = 66
+      Width = 106
+      Height = 21
+      Sorted = True
+      TabOrder = 4
+      TextHint = 'Commandes'
+      Items.Strings = (
+        'AJOUT;'
+        'FIN;'
+        'HELP;'
+        'LISTE;'
+        'LOGIN;'
+        'MAJ;'
+        'SUPPR;')
+    end
+    object SendCommand: TButton
+      Left = 240
+      Top = 64
+      Width = 67
       Height = 25
-      Caption = 'R'#233'pondre'
-      TabOrder = 7
-      OnClick = ButtonRespondClick
+      Caption = 'Envoyer'
+      TabOrder = 5
+      OnClick = SendCommandClick
+    end
+    object SettingsButton: TPanel
+      Left = 384
+      Top = 365
+      Width = 70
+      Height = 41
+      Caption = 'Param'#232'tres'
+      TabOrder = 6
     end
   end
   object Panel: TPanel
-    Left = 88
+    Left = 96
     Top = 48
-    Width = 425
+    Width = 457
     Height = 57
-    Caption = 'Serveur'
+    Caption = 'Client'
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -21

@@ -73,30 +73,6 @@ if (LiaisonRS!=NULL) {
 else Application->MessageBox(L"Aucun port ouvert",L"Erreur",MB_OK);
 }
 
-//---------------------------------------------------------------------------
-
-void __fastcall TInterface::ButtonRespondClick(TObject *Sender)
-{
-String dir = ExtractFilePath(Application->ExeName);
-String filename =   L"Builderdata.csv";
-String filepath =  dir + filename;
-AnsiString contenu = TFile::ReadAllText(filepath);
-if (LiaisonRS!=NULL) {
-
-	unsigned long nbCaractEmis;
-	wchar_t message[]=L"Defaut d'emission sur le COM !!";
-
-	contenu+="\n";       // ajoute \n=0x0A =LF à la chaine émise
-	nbCaractEmis=LiaisonRS->EmettreTrame(contenu.c_str())-1; // Appel de la methode EmettreTrame
-	ResultSendReceive->Text=nbCaractEmis;
-	if(nbCaractEmis==0)   // defaut emission
-	{
-		//message erreur
-		Application->MessageBox(message, NULL, MB_OK);
-	}
-}
-else Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
-}
 
 //---------------------------------------------------------------------------
 

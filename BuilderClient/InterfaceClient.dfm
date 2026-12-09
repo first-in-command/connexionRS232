@@ -18,24 +18,16 @@ object Interface: TInterface
     Left = 96
     Top = 152
     Width = 457
-    Height = 409
+    Height = 369
     Caption = 'Transmission'
     TabOrder = 0
-    object EditSend: TEdit
-      Left = 128
-      Top = 70
-      Width = 106
-      Height = 21
-      TabStop = False
-      TabOrder = 0
-    end
     object Init: TButton
       Left = 16
       Top = 66
       Width = 75
       Height = 25
       Caption = 'Ouvrir'
-      TabOrder = 1
+      TabOrder = 0
       OnClick = InitClick
     end
     object Close: TButton
@@ -44,7 +36,7 @@ object Interface: TInterface
       Width = 75
       Height = 25
       Caption = 'Fermer'
-      TabOrder = 2
+      TabOrder = 1
       OnClick = CloseClick
     end
     object PortOnOff: TRadioButton
@@ -53,41 +45,23 @@ object Interface: TInterface
       Width = 113
       Height = 17
       Enabled = False
-      TabOrder = 3
-    end
-    object ButtonSend: TButton
-      Left = 240
-      Top = 68
-      Width = 67
-      Height = 25
-      Caption = 'Envoyer'
-      TabOrder = 4
-      OnClick = ButtonSendClick
-    end
-    object ButtonReceive: TButton
-      Left = 130
-      Top = 168
-      Width = 185
-      Height = 25
-      Caption = 'Reception'
-      TabOrder = 5
-      OnClick = ButtonReceiveClick
+      TabOrder = 2
     end
     object ResultSendReceive: TMemo
-      Left = 130
-      Top = 215
+      Left = 128
+      Top = 122
       Width = 185
       Height = 89
       ReadOnly = True
-      TabOrder = 6
+      TabOrder = 3
     end
     object CommandBox: TComboBox
       Left = 128
-      Top = 120
+      Top = 66
       Width = 106
       Height = 21
       Sorted = True
-      TabOrder = 7
+      TabOrder = 4
       TextHint = 'Commandes'
       Items.Strings = (
         'AJOUT;'
@@ -100,11 +74,11 @@ object Interface: TInterface
     end
     object SendCommand: TButton
       Left = 240
-      Top = 118
+      Top = 64
       Width = 67
       Height = 25
       Caption = 'Envoyer'
-      TabOrder = 8
+      TabOrder = 5
       OnClick = SendCommandClick
     end
     object SettingsButton: TPanel
@@ -113,7 +87,7 @@ object Interface: TInterface
       Width = 70
       Height = 41
       Caption = 'Param'#232'tres'
-      TabOrder = 9
+      TabOrder = 6
     end
   end
   object Panel: TPanel
