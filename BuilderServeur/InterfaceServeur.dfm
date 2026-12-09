@@ -1,6 +1,6 @@
 object Interface: TInterface
-  Left = 0
-  Top = 0
+  Left = 660
+  Top = 187
   Caption = 'Interface'
   ClientHeight = 597
   ClientWidth = 599
@@ -11,6 +11,7 @@ object Interface: TInterface
   Font.Name = 'Tahoma'
   Font.Style = []
   OldCreateOrder = False
+  Position = poDesigned
   PixelsPerInch = 96
   TextHeight = 13
   object Transmission: TGroupBox
@@ -112,5 +113,12 @@ object Interface: TInterface
     Font.Style = [fsBold, fsItalic]
     ParentFont = False
     TabOrder = 1
+  end
+  object Timer1: TTimer
+    Enabled = False
+    Interval = 100
+    OnTimer = Timer1Timer
+    Left = 448
+    Top = 240
   end
 end
