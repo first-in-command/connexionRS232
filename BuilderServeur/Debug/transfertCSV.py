@@ -183,9 +183,13 @@ def main():
 
 def debug():
     datacsv=open(path+'\\Builderdata.csv','w')
-    datacsv.write('HELP;')
+    datacsv.write('LISTE;capting')
     datacsv.close()
+    main()
+    datacsv=open(path+'\\Builderdata.csv','r')
+    print(datacsv.read())
+    datacsv.close()    
     
 #database_creator()
-#debug()
-main()
+debug()
+#main()
