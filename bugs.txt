@@ -1,0 +1,9 @@
+- HELP;FIN -> pas de resultat
+
+- Impossible de HELP sans etre connecté 
+
+- FIN ne stoppe pas l'écoute du serveur
+
+- Message manquant pour la fin d'écoute coté serveur 
+
+- Message manquant pour la fin de transmission coté client

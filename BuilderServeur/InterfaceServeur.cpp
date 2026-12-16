@@ -36,8 +36,8 @@ if (LiaisonRS!=NULL) {
 else {
 char COM_choisi[6]="COM1"; // choix port com
 unsigned long vitesse=9600; // vitesse en bauds
-unsigned char parite=0; // 0 à 4 (sans, impaire, paire, mark, space)
-unsigned char nbreBits=8; // nbre de bits par mot (5 à 8)
+unsigned char parite=0; // 0 ï¿½ 4 (sans, impaire, paire, mark, space)
+unsigned char nbreBits=8; // nbre de bits par mot (5 ï¿½ 8)
 float nbreStop=1; // 1 1.5 ou 2
 unsigned char protocole=0; // 0-aucun 1-materiel 2-logiciel
 char chProtocole [16]=""; // chaine pour informer du choix de protocole
@@ -64,6 +64,7 @@ void __fastcall TInterface::CloseClick(TObject *Sender)
 
 if (LiaisonRS!=NULL) {
     Timer1->Enabled=false;
+	connected=false;
 	delete LiaisonRS;
 	LiaisonRS=NULL;
 	PortOnOff->Checked=false;
@@ -91,7 +92,9 @@ Application->MessageBox(L"Ouvrez un port en premier lieu", L"Erreur", MB_OK);
 
 void __fastcall TInterface::Timer1Timer(TObject *Sender)
 {
-//AAAAAAAAAAAA
+
+
+//AAAAAAAAAAAAAAAAAAAAAAAAAAA
 if (LiaisonRS==NULL) {
 	Application->MessageBox(L"Ouvrez un port en premier lieu",L"Erreur",MB_OK);
 	return;
@@ -111,22 +114,37 @@ Refresh();
 //Reception
 Buf_reception=LiaisonRS->RecevoirTrame(delai);
 AnsiString ASRecep = AnsiString(Buf_reception);
-//Cas ou trame vide/similaire à précedemment
-if (ASRecep== "" || ASRecep == LastEx) 	return;
-LastEx=ASRecep;
+Buf_reception[0]=0;          // on vide le tampon aprÃ¨s l'avoir copiÃ©
+if (ASRecep=="") return;     // si la copie est vide
+//trouver la commande
+int positionpv=ASRecep.Pos(";"); //position du ;
+AnsiString requete=ASRecep.SubString(1,positionpv-1);
+//Bloquer les autres commandes si non connecte
+if (connected==false && requete!="LOGIN") {
+	lstrcpy(Buf_emission,"Denied\n");
+	LiaisonRS->EmettreTrame(Buf_emission);
+	return;
+}
+
 //Ajout dans le fichier
 std::ofstream DataCSV(filepath.c_str(),std::ios::out | std::ios::trunc);
-DataCSV<<Buf_reception;
+DataCSV<<ASRecep.c_str();
 DataCSV.close();
 //Execution du script python
 String pythonfile = L"TransfertCSV.py";;
 String command = "py "+dir+pythonfile;
 _wsystem(command.c_str()); //execute le script python en faisant appel au cmd
-String resultat = TFile::ReadAllText(filepath); //<- donné par l'IA, permet d'ouvrir lire et fermer le fichier en une ligne
+String resultat = TFile::ReadAllText(filepath);
+if (resultat.Trim()=="OKConnect") {
+    connected=true;
+}
+if (resultat.Trim()=="END") {
+    connected=false;         
+}
+resultat = resultat.SubString(1,49); //pour Ã©viter le dÃ©bordement, on tronque simplement les caractÃ¨res en trop
 resultat += "\n";
+
 //Emission
 lstrcpy(Buf_emission,resultat.t_str());
 LiaisonRS->EmettreTrame(Buf_emission);
 }
-//---------------------------------------------------------------------------
-
