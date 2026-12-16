@@ -26,9 +26,9 @@ def aide(commande):
     elif commande=='LISTE':
         ret='LISTE;table'
     elif commande=='AJOUT':
-        ret='AJOUT;table;nom_capteur;temp'
+        ret='AJOUT;table;nom_capteur;temp;pressure'
     elif commande=='MAJ':
-        ret='MAJ;table;nom_capteur;temp'
+        ret='MAJ;table;nom_capteur;temp;pressure'
     elif commande=='SUPPR':
         ret='SUPPR;table;nom_capteur'
     elif commande=='FIN':
