@@ -53,11 +53,11 @@ def login(user,password):
     file.close()
     return ret #simple string
 
-def liste(table,colonne='*'):
+def liste(table,ligne='%'):
     # Accès à la table
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
-    cursor.execute("SELECT "+colonne+" FROM "+table)
+    cursor.execute("SELECT * FROM "+table+" WHERE name LIKE ?", (ligne,))
     rows = cursor.fetchall()
     #affreusement écrit, on ne peut renvoyer cela
     ret=''

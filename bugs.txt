@@ -7,3 +7,7 @@
 - Message manquant pour la fin d'écoute coté serveur 
 
 - Message manquant pour la fin de transmission coté client
+
+- LISTE; -> Erreur de transmission (pas de liste correspondante ?)
+
+
