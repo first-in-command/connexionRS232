@@ -141,6 +141,7 @@ if (resultat.Trim()=="OKConnect") {
 if (resultat.Trim()=="Serveur éteint") {
 	ResultSendReceive->Text=resultat;
 	connected=false;
+	Timer1->Enabled=false;
 }
 resultat = resultat.SubString(1,49); //pour éviter le débordement, on tronque simplement les caractères en trop
 resultat += "\n";

@@ -72,18 +72,23 @@ def liste(table='',ligne='%'):
     connection.close()
     return(ret) #resultat sous la forme donnée1;donnée2;donnée3 (...)
 
-def ajout(table, nom_capteur, temp):
+def ajout(table, nom_capteur, temp, pressure):
+    if table!='capting':
+        return 'La table renseignée n\'existe pas'
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
-    cursor.execute("INSERT INTO "+table+" VALUES (?, ?)", (nom_capteur, temp)) #? est remplacé par les valeurs dans le tuple (pour éviter les injections)
+    cursor.execute("INSERT INTO "+table+" VALUES (?, ?, ?)", (nom_capteur, temp, pressure)) #? est remplacé par les valeurs dans le tuple (pour éviter les injections)
     connection.commit()
     connection.close()
     return 'OKAjout'
 
-def maj(table, nom_capteur, temp):
+def maj(table, nom_capteur, temp, pressure):
+    if table!='capting':
+            return 'La table renseignée n\'existe pas'
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
     cursor.execute("UPDATE "+table+" SET temp = ? WHERE name = ?", (temp, nom_capteur))
+    cursor.execute("UPDATE "+table+" SET pressure = ? WHERE name = ?", (pressure, nom_capteur))
     nb = cursor.rowcount  # nombre de lignes modifiées
     connection.commit()
     connection.close()
@@ -92,6 +97,8 @@ def maj(table, nom_capteur, temp):
     return 'OKMaj'
 
 def suppr(table,nom_capteur):
+    if table!='capting':
+            return 'La table renseignée n\'existe pas'
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
     cursor.execute("DELETE FROM "+table+" WHERE name = ?", (nom_capteur,))
@@ -135,24 +142,24 @@ def main():
                 datacsv.close() 
     #------ajout------
     elif trame=='AJOUT':
-            if len(content)==4:
+            if len(content)==5:
                 datacsv=open(path+'\\Builderdata.csv','w')
-                datacsv.write(ajout(content[1],content[2],content[3]))
+                datacsv.write(ajout(content[1],content[2],content[3],content[4]))
                 datacsv.close()
             else: 
                 datacsv=open(path+'\\Builderdata.csv','w')
-                datacsv.write('AJOUT prend 3 arguments -> '+ str(len(content)-1) +' donné(s). ')
+                datacsv.write('AJOUT prend 4 arguments -> '+ str(len(content)-1) +' donné(s). ')
                 datacsv.close() 
     
     #------maj------
     elif trame=='MAJ':
-            if len(content)==4:
+            if len(content)==5:
                 datacsv=open(path+'\\Builderdata.csv','w')
-                datacsv.write(maj(content[1],content[2],content[3]))
+                datacsv.write(maj(content[1],content[2],content[3],content[4]))
                 datacsv.close()
             else: 
                 datacsv=open(path+'\\Builderdata.csv','w')
-                datacsv.write('MAJ prend 3 arguments -> '+ str(len(content)-1) +' donné(s). ')
+                datacsv.write('MAJ prend 4 arguments -> '+ str(len(content)-1) +' donné(s). ')
                 datacsv.close()
     
     #------suppr------
@@ -189,7 +196,7 @@ def main():
 
 def debug():
     datacsv=open(path+'\\Builderdata.csv','w')
-    datacsv.write('LISTE;capting;oui')
+    datacsv.write('AJOUT;jambon;23;3')
     datacsv.close()
     main()
     datacsv=open(path+'\\Builderdata.csv','r')
