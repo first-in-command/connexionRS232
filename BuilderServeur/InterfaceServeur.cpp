@@ -1,4 +1,4 @@
-//---------------------------------------------------------------------------
+﻿//---------------------------------------------------------------------------
 
 #include <vcl.h>
 #pragma hdrstop
@@ -120,7 +120,7 @@ if (ASRecep=="") return;     // si la copie est vide
 int positionpv=ASRecep.Pos(";"); //position du ;
 AnsiString requete=ASRecep.SubString(1,positionpv-1);
 //Bloquer les autres commandes si non connecte
-if (connected==false && requete!="LOGIN") {
+if (connected==false &&  !(requete=="LOGIN" || requete=="HELP")) {
 	lstrcpy(Buf_emission,"Denied\n");
 	LiaisonRS->EmettreTrame(Buf_emission);
 	return;
@@ -138,8 +138,9 @@ String resultat = TFile::ReadAllText(filepath);
 if (resultat.Trim()=="OKConnect") {
     connected=true;
 }
-if (resultat.Trim()=="END") {
-    connected=false;         
+if (resultat.Trim()=="Serveur éteint") {
+	ResultSendReceive->Text=resultat;
+	connected=false;
 }
 resultat = resultat.SubString(1,49); //pour éviter le débordement, on tronque simplement les caractères en trop
 resultat += "\n";

@@ -5,7 +5,7 @@ import sqlite3
 path = (os.path.dirname(__file__)) #pour un chemin relatif
 #userpassword : hello:world , admin:admin
 
-def database_creator(): #crée une table 'capting' 
+def database_creator(): #crée une table 'capting' // A modifier si on veut rajouter des valeurs manuellement
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
     cursor.execute("DROP TABLE IF EXISTS capting")
@@ -32,7 +32,7 @@ def aide(commande):
     elif commande=='SUPPR':
         ret='SUPPR;table;nom_capteur'
     elif commande=='FIN':
-        ret='FIN'
+        ret='FIN;'
     else:
         ret='Commandes : LOGIN, LISTE, AJOUT, MAJ, SUPPR, FIN.'
     return ret 
@@ -168,7 +168,7 @@ def main():
     #------fin------
     elif trame=='FIN':
         datacsv=open(path+'\\Builderdata.csv','w')
-        datacsv.write('END')
+        datacsv.write('Serveur éteint')
         datacsv.close()
     #------help------
     elif trame=='HELP':
