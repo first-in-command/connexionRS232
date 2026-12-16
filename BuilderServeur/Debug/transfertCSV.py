@@ -9,11 +9,11 @@ def database_creator(): #crée une table 'capting'
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
     cursor.execute("DROP TABLE IF EXISTS capting")
-    cursor.execute("CREATE TABLE IF NOT EXISTS capting (name TEXT, temp INTEGER)")
+    cursor.execute("CREATE TABLE IF NOT EXISTS capting (name TEXT, temp INTEGER, pressure INTEGER)")
     #Ne PAS mettre des noms trop longs pour éviter le débordement de mémoire
-    cursor.execute("INSERT INTO capting VALUES ('salon', 23)")
-    cursor.execute("INSERT INTO capting VALUES ('john', 22)")
-    cursor.execute("INSERT INTO capting VALUES ('solaire', 6000)")
+    cursor.execute("INSERT INTO capting VALUES ('salon', 23,4)")
+    cursor.execute("INSERT INTO capting VALUES ('john', 22,3)")
+    cursor.execute("INSERT INTO capting VALUES ('solaire', 6000,400)")
     connection.commit()
     connection.close()
 
@@ -53,7 +53,9 @@ def login(user,password):
     file.close()
     return ret #simple string
 
-def liste(table,ligne='%'):
+def liste(table='',ligne='%'):
+    if table!='capting': #pas très propre, on pourrait vérifier si la table existe dans la bdd (mais je sais pas comment faire haha)
+        return 'La table renseignée n\'existe pas'
     # Accès à la table
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
@@ -187,7 +189,7 @@ def main():
 
 def debug():
     datacsv=open(path+'\\Builderdata.csv','w')
-    datacsv.write('LISTE;capting;john')
+    datacsv.write('LISTE;capting;oui')
     datacsv.close()
     main()
     datacsv=open(path+'\\Builderdata.csv','r')
@@ -195,5 +197,5 @@ def debug():
     datacsv.close()    
 
 #database_creator()
-debug()
-#main()
+#debug()
+main()
