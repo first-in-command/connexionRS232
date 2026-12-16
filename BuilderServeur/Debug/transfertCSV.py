@@ -123,6 +123,10 @@ def main():
                 datacsv=open(path+'\\Builderdata.csv','w')
                 datacsv.write(liste(content[1]))
                 datacsv.close()
+            elif len(content)==3:
+                datacsv=open(path+'\\Builderdata.csv','w')
+                datacsv.write(liste(content[1],content[2]))
+                datacsv.close()
             else: 
                 datacsv=open(path+'\\Builderdata.csv','w')
                 datacsv.write('LISTE prend 1 arguments -> '+ str(len(content)-1) +' donné(s). ')
@@ -183,13 +187,13 @@ def main():
 
 def debug():
     datacsv=open(path+'\\Builderdata.csv','w')
-    datacsv.write('LISTE;capting')
+    datacsv.write('LISTE;capting;john')
     datacsv.close()
     main()
     datacsv=open(path+'\\Builderdata.csv','r')
     print(datacsv.read())
     datacsv.close()    
-    
+
 #database_creator()
 debug()
 #main()
