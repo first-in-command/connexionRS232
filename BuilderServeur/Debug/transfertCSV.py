@@ -4,6 +4,7 @@ import sqlite3
 
 path = (os.path.dirname(__file__)) #pour un chemin relatif
 #userpassword : hello:world , admin:admin
+existingtable=['capting'] #pas très propre, on pourrait vérifier si la table existe dans la bdd (mais je sais pas comment faire haha)
 
 def database_creator(): #crée une table 'capting' // A modifier si on veut rajouter des valeurs manuellement
     connection = sqlite3.connect(path +"\\data.db")
@@ -24,7 +25,7 @@ def aide(commande):
     if commande=='LOGIN':
         ret='LOGIN;utilisateur;mot_de_passe'
     elif commande=='LISTE':
-        ret='LISTE;table'
+        ret='LISTE;table[;nom_capteur]'
     elif commande=='AJOUT':
         ret='AJOUT;table;nom_capteur;temp;pressure'
     elif commande=='MAJ':
@@ -54,7 +55,7 @@ def login(user,password):
     return ret #simple string
 
 def liste(table='',ligne='%'):
-    if table!='capting': #pas très propre, on pourrait vérifier si la table existe dans la bdd (mais je sais pas comment faire haha)
+    if table not in existingtable: 
         return 'La table renseignée n\'existe pas'
     # Accès à la table
     connection = sqlite3.connect(path +"\\data.db")
@@ -73,7 +74,7 @@ def liste(table='',ligne='%'):
     return(ret) #resultat sous la forme donnée1;donnée2;donnée3 (...)
 
 def ajout(table, nom_capteur, temp, pressure):
-    if table!='capting':
+    if table not in existingtable:
         return 'La table renseignée n\'existe pas'
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
@@ -83,7 +84,7 @@ def ajout(table, nom_capteur, temp, pressure):
     return 'OKAjout'
 
 def maj(table, nom_capteur, temp, pressure):
-    if table!='capting':
+    if table not in existingtable:
             return 'La table renseignée n\'existe pas'
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
@@ -97,7 +98,7 @@ def maj(table, nom_capteur, temp, pressure):
     return 'OKMaj'
 
 def suppr(table,nom_capteur):
-    if table!='capting':
+    if table not in existingtable:
             return 'La table renseignée n\'existe pas'
     connection = sqlite3.connect(path +"\\data.db")
     cursor = connection.cursor()
